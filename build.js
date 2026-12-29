@@ -1731,12 +1731,17 @@ ${SITE.ga4Id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=$
     book.on('flip',onFlip);
     if(curPage>0) book.turnToPage(curPage);
   }
-  var rT; window.addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(build,250);});
+  var lastW=window.innerWidth,lastH=window.innerHeight,rT;
+  window.addEventListener('resize',function(){
+    if(Math.abs(window.innerWidth-lastW)<60 && Math.abs(window.innerHeight-lastH)<120) return;
+    lastW=window.innerWidth;lastH=window.innerHeight;
+    clearTimeout(rT);rT=setTimeout(build,250);
+  });
   function makePages(){
     var pagesHtml=[];
     for(var i=1;i<=N;i++){pagesHtml.push('<div class="fb-page" data-density="'+((i===1||i===N)?'hard':'soft')+'"><img data-i="'+i+'" alt="Page '+i+'"></div>');}
     var holder=document.createElement('div');holder.innerHTML=pagesHtml.join('');
-    return holder.children;
+    return Array.prototype.slice.call(holder.children); // static array — a live collection shrinks as the lib adopts nodes and half the pages get skipped
   }
   function src(i){return '/assets/img/flipbook/page-'+String(i).padStart(3,'0')+'.jpg';}
   function ensure(center){
@@ -1756,6 +1761,7 @@ ${SITE.ga4Id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=$
   }
   build();
   ensure(1);
+  window.__fb={next:function(){book.flipNext();},page:function(){return book.getCurrentPageIndex();}};
   document.getElementById('fb-prev').addEventListener('click',function(){book.flipPrev();});
   document.getElementById('fb-next').addEventListener('click',function(){book.flipNext();});
   document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')book.flipNext();if(e.key==='ArrowLeft')book.flipPrev();});
