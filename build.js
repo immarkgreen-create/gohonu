@@ -1508,16 +1508,7 @@ function plannerPage() {
   </form>
   <div id="planner-status" class="planner-status" role="status"></div>
   <div id="planner-result" class="planner-result"></div>
-  <div id="planner-saved" class="pl-card" hidden><h3>💾 My saved plans</h3><div id="planner-saved-list"></div></div>
 </section>
-<div id="pl-modal" class="pl-modal" hidden><div class="pl-modal-card">
-  <button id="pl-modal-close" class="pl-modal-x" aria-label="Close">×</button>
-  <div id="pl-modal-body"><h3>✉️ Email me this plan</h3>
-  <input type="email" id="pl-modal-email" placeholder="you@email.com" aria-label="Email">
-  <label class="pl-optin"><input type="checkbox" id="pl-modal-optin" checked> Also send me occasional tips &amp; deals for my trip</label>
-  <button class="btn btn--book" id="pl-modal-send">Send my plan</button>
-  <p class="muted" style="font-size:.78rem">We store your email and trip dates only — never shared, unsubscribe anytime.</p></div>
-</div></div>
 <script>window.GH_PLANNER=${JSON.stringify(plannerCfg)};</script>
 <script src="/assets/js/planner.js?v=${PLANNER_JS_VER}" defer></script>
 <script>fetch('/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event:'planner_start',destination:new URLSearchParams(location.search).get('dest')||'all'})}).catch(function(){});</script>`;
@@ -1654,7 +1645,8 @@ function dashboardPage() {
   var EVENTS=[['planner_start','Planner starts'],['plan_complete','Plans built'],['email_captured','Emails captured'],['alert_signup','Alert signups'],['plan_share','Shares'],['share_visit','Share visits'],['share_plan_yours','“Plan yours” clicks'],['plan_book_click','Book clicks (plans)'],['guide_view','Guide views']];
   function render(d){
     var weeks=Object.keys(d.metrics).sort().reverse();
-    var html='<div class="pl-card"><h3>Totals</h3><p>Subscribers: <b>'+d.subscriberCount+'</b> · Alert signups: <b>'+d.alertCount+'</b></p></div>';
+    var html='<div class="pl-card"><h3>Totals</h3><p>Subscribers: <b>'+d.subscriberCount+'</b> · Alert signups: <b>'+d.alertCount+'</b></p>'+
+      '<p><a class="btn btn--book" href="/api/dash?key='+encodeURIComponent(localStorage.getItem(KEY))+'&export=emails" download>⬇️ Download email list (CSV)</a></p></div>';
     html+='<div class="pl-card" style="overflow-x:auto"><h3>By week</h3><table class="dash-t"><tr><th>Week</th>'+EVENTS.map(function(e){return '<th>'+e[1]+'</th>';}).join('')+'<th>AI cost</th></tr>';
     weeks.forEach(function(w){
       var m=d.metrics[w]||{};

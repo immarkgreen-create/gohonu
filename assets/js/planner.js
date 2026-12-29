@@ -184,10 +184,17 @@
   function renderPlan(plan) {
     var h = '<div class="pl-head"><h2>Your ' + plan.days.length + "-day " + esc(plan.meta.destinationName) + " plan</h2>" +
       '<p class="pl-summary">' + esc(plan.summary || "") + "</p>" +
-      '<div class="pl-actions">' +
-      '<button class="pl-act" id="pl-share">🔗 Share</button>' +
-      '<button class="pl-act" id="pl-email">✉️ Email me this plan</button>' +
-      '<button class="pl-act" id="pl-save">💾 Save</button>' +
+      '<div class="pl-capture" id="pl-capture">' +
+      '<h3>📬 Don’t lose this plan</h3>' +
+      '<p>Your itinerary is below — drop in your email and we’ll send you a copy with every booking link, so it’s there when you need it.</p>' +
+      '<form id="pl-capture-form"><input type="email" required placeholder="you@email.com" aria-label="Email address">' +
+      '<button type="submit">Email me my itinerary</button></form>' +
+      '<label class="pl-optin"><input type="checkbox" id="pl-capture-optin" checked> Also send me occasional tips &amp; deals for this trip</label>' +
+      '<p class="pl-capture-note">We store your email and trip dates only — never shared, unsubscribe anytime.</p>' +
+      "</div>" +
+      '<div class="pl-actions" id="pl-after-capture" hidden>' +
+      '<span class="pl-sent" id="pl-sent-msg">✅ On its way to your inbox.</span>' +
+      '<button class="pl-act" id="pl-share">🔗 Share with your travel buddies</button>' +
       "</div></div>";
 
     if (plan.staySuggestion) {
@@ -228,8 +235,23 @@
     out.scrollIntoView({ behavior: "smooth", block: "start" });
 
     $("#pl-share").addEventListener("click", share);
-    $("#pl-email").addEventListener("click", emailModal);
-    $("#pl-save").addEventListener("click", savePlan);
+    var cf = $("#pl-capture-form");
+    cf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = cf.querySelector("input").value;
+      var btn = cf.querySelector("button");
+      btn.disabled = true; btn.textContent = "Sending…";
+      subscribe(email, "plan-email", $("#pl-capture-optin").checked).then(function (ok) {
+        if (ok) {
+          $("#pl-capture").hidden = true;
+          $("#pl-after-capture").hidden = false;
+          $("#pl-sent-msg").textContent = "✅ Sent to " + email + " — check your inbox (and spam, the first time).";
+        } else {
+          btn.disabled = false; btn.textContent = "Email me my itinerary";
+          setStatus("That didn't go through — double-check the email and try again.", true);
+        }
+      });
+    });
     $("#pl-edit-go").addEventListener("click", function () {
       var parts = [];
       $$("#pl-edit-chips .pf-chip.active").forEach(function (b) { parts.push(b.getAttribute("data-v")); });
@@ -250,7 +272,7 @@
     });
   }
 
-  /* ---------- share / email / save ---------- */
+  /* ---------- share / email capture ---------- */
   function share() {
     if (!currentShareUrl) return;
     track("plan_share");
@@ -270,42 +292,4 @@
       })
     }).then(function (r) { return r.ok; }).catch(function () { return false; });
   }
-  function emailModal() {
-    var m = $("#pl-modal");
-    m.hidden = false;
-    $("#pl-modal-send").onclick = function () {
-      var email = $("#pl-modal-email").value;
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return;
-      $("#pl-modal-send").disabled = true;
-      subscribe(email, "plan-email", $("#pl-modal-optin").checked).then(function (ok) {
-        $("#pl-modal-body").innerHTML = ok
-          ? "<p>📬 Sent! Check your inbox (and spam, the first time).</p><p class='muted'>Your plan also lives at:<br><a href='" + esc(currentShareUrl) + "'>" + esc(currentShareUrl) + "</a></p>"
-          : "<p>Saved your email — the plan link is:<br><a href='" + esc(currentShareUrl) + "'>" + esc(currentShareUrl) + "</a></p>";
-      });
-    };
-    $("#pl-modal-close").onclick = function () { m.hidden = true; };
-  }
-  function savePlan() {
-    try {
-      var saved = JSON.parse(localStorage.getItem("gh_plans") || "[]");
-      if (currentPlanId && !saved.some(function (s) { return s.id === currentPlanId; })) {
-        saved.unshift({ id: currentPlanId, url: currentShareUrl, dest: currentPlan.meta.destinationName, days: currentPlan.days.length, ts: Date.now() });
-        localStorage.setItem("gh_plans", JSON.stringify(saved.slice(0, 20)));
-      }
-      renderSaved();
-      setStatus("Saved on this device — find it under “My saved plans” below.");
-    } catch (e) {}
-  }
-  function renderSaved() {
-    var box = $("#planner-saved");
-    try {
-      var saved = JSON.parse(localStorage.getItem("gh_plans") || "[]");
-      if (!saved.length) { box.hidden = true; return; }
-      box.hidden = false;
-      $("#planner-saved-list").innerHTML = saved.map(function (s) {
-        return '<a class="pl-saved" href="' + esc(s.url) + '">🐢 ' + s.days + "-day " + esc(s.dest) + ' plan <span class="muted">' + new Date(s.ts).toLocaleDateString() + "</span></a>";
-      }).join("");
-    } catch (e) {}
-  }
-  renderSaved();
 })();
