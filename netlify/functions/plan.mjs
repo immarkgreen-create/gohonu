@@ -18,7 +18,19 @@ const PRICES = {
   "claude-haiku-4-5": { in: 1, out: 5, cacheRead: 0.1, cacheWrite: 2 },
 };
 const RL_PER_HOUR = Number(process.env.PLAN_RL_HOUR || 8);
+const RL_PER_IP_DAY = Number(process.env.PLAN_RL_IP_DAY || 15);
 const RL_GLOBAL_DAY = Number(process.env.PLAN_RL_DAY || 300);
+// Hard daily $ circuit-breaker on real model spend (planner pauses when hit).
+const BUDGET_DAY_USD = Number(process.env.PLAN_BUDGET_DAY_USD || 15);
+
+// Track actual model spend per UTC day in Blobs (cents, approximate).
+export async function daySpend(store, key) {
+  return Number(await store.get(key)) || 0;
+}
+export async function addDaySpend(store, key, usd) {
+  const cur = Number(await store.get(key)) || 0;
+  await store.set(key, String(cur + Math.round(usd * 100)));
+}
 
 const SYSTEM_RULES = `You are GoHonu's trip planner — a sharp, honest local travel planner for GoHonu.com, an affiliate recommendations site. You build realistic day-by-day itineraries.
 
@@ -166,17 +178,30 @@ export default async (req, context) => {
   // ---- rate limiting (per IP per hour + global per day) ----
   const ip = req.headers.get("x-nf-client-connection-ip") || context.ip || "unknown";
   const rl = getStore("ratelimit");
+  const today = new Date().toISOString().slice(0, 10);
   const hourKey = `ip:${ip}:${new Date().toISOString().slice(0, 13)}`;
-  const dayKey = `global:${new Date().toISOString().slice(0, 10)}`;
-  const [ipCount, dayCount] = await Promise.all([
+  const ipDayKey = `ipday:${ip}:${today}`;
+  const dayKey = `global:${today}`;
+  const spendKey = `planspend:${today}`;
+  // Long trips weigh more against the hourly allowance (a 14-night plan ≈ 2x a weekend).
+  const weight = 1 + Math.floor((nights - 1) / 7);
+  const [ipCount, ipDayCount, dayCount, spentCents] = await Promise.all([
     rl.get(hourKey).then((v) => Number(v) || 0),
+    rl.get(ipDayKey).then((v) => Number(v) || 0),
     rl.get(dayKey).then((v) => Number(v) || 0),
+    rl.get(spendKey).then((v) => Number(v) || 0),
   ]);
-  if (ipCount >= RL_PER_HOUR)
+  if (ipCount + weight > RL_PER_HOUR)
     return new Response(JSON.stringify({ error: "Too many plans this hour — take a breath and try again soon." }), { status: 429 });
-  if (dayCount >= RL_GLOBAL_DAY)
-    return new Response(JSON.stringify({ error: "The planner is at capacity today. Please try tomorrow." }), { status: 429 });
-  await Promise.all([rl.set(hourKey, String(ipCount + 1)), rl.set(dayKey, String(dayCount + 1))]);
+  if (ipDayCount + weight > RL_PER_IP_DAY)
+    return new Response(JSON.stringify({ error: "You've hit today's planning limit — your plans are saved via their share links. Back tomorrow!" }), { status: 429 });
+  if (dayCount >= RL_GLOBAL_DAY || spentCents >= BUDGET_DAY_USD * 100)
+    return new Response(JSON.stringify({ error: "The planner is at capacity today. Please try again tomorrow." }), { status: 429 });
+  await Promise.all([
+    rl.set(hourKey, String(ipCount + weight)),
+    rl.set(ipDayKey, String(ipDayCount + weight)),
+    rl.set(dayKey, String(dayCount + 1)),
+  ]);
 
   // ---- request-identical cache (free regenerations of the same form) ----
   const plans = getStore("plans");
@@ -266,6 +291,7 @@ export default async (req, context) => {
           1e6;
         bumpMetric(params.destination, "plan_complete").catch(() => {});
         bumpMetric(params.destination, "plan_cost_millicents", Math.round(cost * 100000)).catch(() => {});
+        addDaySpend(rl, spendKey, cost).catch(() => {});
 
         send("plan", {
           plan,

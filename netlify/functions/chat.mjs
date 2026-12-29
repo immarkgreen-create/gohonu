@@ -12,9 +12,13 @@ import { fileURLToPath } from "node:url";
 
 export const config = { path: "/api/chat" };
 
+import { PRICES, daySpend, addDaySpend } from "./plan.mjs";
+
 const MODEL = process.env.CHAT_MODEL || "claude-opus-4-8";
 const RL_PER_HOUR = Number(process.env.CHAT_RL_HOUR || 20);
 const RL_GLOBAL_DAY = Number(process.env.CHAT_RL_DAY || 1500);
+// Hard daily $ circuit-breaker for Honu (web searches are costed in too).
+const BUDGET_DAY_USD = Number(process.env.CHAT_BUDGET_DAY_USD || 10);
 
 /* ---------- knowledge digest (stable per cold start => cacheable) ---------- */
 let _knowledge = null;
@@ -86,13 +90,16 @@ export default async (req, context) => {
   // rate limits (shared pattern with the planner)
   const ip = req.headers.get("x-nf-client-connection-ip") || context.ip || "unknown";
   const rl = getStore("ratelimit");
+  const today = new Date().toISOString().slice(0, 10);
   const hourKey = `chat:${ip}:${new Date().toISOString().slice(0, 13)}`;
-  const dayKey = `chatglobal:${new Date().toISOString().slice(0, 10)}`;
-  const [ipCount, dayCount] = await Promise.all([
+  const dayKey = `chatglobal:${today}`;
+  const spendKey = `chatspend:${today}`;
+  const [ipCount, dayCount, spentCents] = await Promise.all([
     rl.get(hourKey).then((v) => Number(v) || 0),
     rl.get(dayKey).then((v) => Number(v) || 0),
+    daySpend(rl, spendKey),
   ]);
-  if (ipCount >= RL_PER_HOUR || dayCount >= RL_GLOBAL_DAY) {
+  if (ipCount >= RL_PER_HOUR || dayCount >= RL_GLOBAL_DAY || spentCents >= BUDGET_DAY_USD * 100) {
     return new Response(sse("error", { message: "🐢 Honu needs a breather — try again in a little while." }), { headers: SSE_HEADERS });
   }
   await Promise.all([rl.set(hourKey, String(ipCount + 1)), rl.set(dayKey, String(dayCount + 1))]);
@@ -120,10 +127,17 @@ export default async (req, context) => {
           tools: [{ type: "web_search_20260209", name: "web_search", max_uses: 2 }],
         };
         // server-tool loop: continue on pause_turn (max 3 rounds)
+        let usd = 0;
+        const price = PRICES[MODEL] || PRICES["claude-opus-4-8"];
         for (let round = 0; round < 3; round++) {
           const ms = anthropic.messages.stream({ ...reqBase, messages });
           ms.on("text", (t) => send("delta", { t }));
           const final = await ms.finalMessage();
+          const u = final.usage || {};
+          usd +=
+            ((u.input_tokens || 0) * price.in + (u.output_tokens || 0) * price.out +
+              (u.cache_read_input_tokens || 0) * price.cacheRead + (u.cache_creation_input_tokens || 0) * price.cacheWrite) / 1e6 +
+            final.content.filter((b) => b.type === "server_tool_use" && b.name === "web_search").length * 0.01;
           if (final.stop_reason === "pause_turn") {
             messages = [...messages, { role: "assistant", content: final.content }];
             continue;
@@ -131,6 +145,8 @@ export default async (req, context) => {
           if (final.stop_reason === "refusal") send("delta", { t: "🐢 Let's keep it to Hawaii travel — ask me anything about the islands!" });
           break;
         }
+        addDaySpend(rl, spendKey, usd).catch(() => {});
+        bumpMetric("all", "chat_cost_millicents", Math.round(usd * 100000)).catch(() => {});
         send("done", {});
       } catch (e) {
         console.error("chat error", e);

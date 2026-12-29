@@ -1679,12 +1679,12 @@ function dashboardPage() {
     weeks.forEach(function(w){
       var m=d.metrics[w]||{};
       function sum(ev){var n=0;Object.keys(m).forEach(function(k){if(k.split('|')[1]===ev)n+=m[k];});return n;}
-      var cost=sum('plan_cost_millicents')/100000;
+      var cost=(sum('plan_cost_millicents')+sum('chat_cost_millicents'))/100000;
       html+='<tr><td>'+w+'</td>'+EVENTS.map(function(e){return '<td>'+sum(e[0])+'</td>';}).join('')+'<td>$'+cost.toFixed(2)+'</td></tr>';
     });
     html+='</table></div>';
     var latest=d.metrics[weeks[0]]||{};var byDest={};
-    Object.keys(latest).forEach(function(k){var p=k.split('|');if(p[1]==='plan_cost_millicents')return;byDest[p[0]]=byDest[p[0]]||{};byDest[p[0]][p[1]]=latest[k];});
+    Object.keys(latest).forEach(function(k){var p=k.split('|');if(p[1].endsWith('_cost_millicents'))return;byDest[p[0]]=byDest[p[0]]||{};byDest[p[0]][p[1]]=latest[k];});
     html+='<div class="pl-card" style="overflow-x:auto"><h3>This week by destination</h3><table class="dash-t"><tr><th>Destination</th>'+EVENTS.map(function(e){return '<th>'+e[1]+'</th>';}).join('')+'</tr>';
     Object.keys(byDest).sort().forEach(function(dd){html+='<tr><td>'+dd+'</td>'+EVENTS.map(function(e){return '<td>'+(byDest[dd][e[0]]||0)+'</td>';}).join('')+'</tr>';});
     html+='</table><p class="muted" style="font-size:.8rem">First-party counters (directional). GA4 has the precise numbers.</p></div>';
