@@ -8,7 +8,7 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  included_files = ["data/*.json"]
+  included_files = ["data/*.json", "data/guides/*.json"]
 
 # Daily reservation-window alert emails (no-op until RESEND_API_KEY is set).
 [functions."alerts-cron"]

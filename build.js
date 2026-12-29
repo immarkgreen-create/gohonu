@@ -48,6 +48,11 @@ const PLANNER_JS_VER = crypto
   .update(fs.readFileSync(path.join(__dirname, "assets", "js", "planner.js")))
   .digest("hex")
   .slice(0, 8);
+const HONU_JS_VER = crypto
+  .createHash("md5")
+  .update(fs.readFileSync(path.join(__dirname, "assets", "js", "honu.js")))
+  .digest("hex")
+  .slice(0, 8);
 // Destination template config — drives the trip planner, guide pages and alerts.
 const DEST_CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "destinations-config.json"), "utf8"));
 // Situation-guide content (data/guides/*.json), tolerant if a file is missing.
@@ -374,6 +379,7 @@ ${tabBar()}
 })();
 </script>
 <script>if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}</script>
+<script src="/assets/js/honu.js?v=${HONU_JS_VER}" defer></script>
 </body>
 </html>`;
 }
@@ -1664,7 +1670,7 @@ function dashboardPage() {
       render(d);
     }).catch(function(){document.getElementById('dash-out').innerHTML='<p class="notice">Wrong key (or DASH_TOKEN not set in Netlify env).</p>';});
   }
-  var EVENTS=[['planner_start','Planner starts'],['plan_complete','Plans built'],['email_captured','Emails captured'],['alert_signup','Alert signups'],['plan_share','Shares'],['share_visit','Share visits'],['share_plan_yours','“Plan yours” clicks'],['plan_book_click','Book clicks (plans)'],['guide_view','Guide views']];
+  var EVENTS=[['planner_start','Planner starts'],['plan_complete','Plans built'],['email_captured','Emails captured'],['alert_signup','Alert signups'],['plan_share','Shares'],['share_visit','Share visits'],['share_plan_yours','“Plan yours” clicks'],['plan_book_click','Book clicks (plans)'],['guide_view','Guide views'],['chat_open','Honu opens'],['chat_message','Honu messages']];
   function render(d){
     var weeks=Object.keys(d.metrics).sort().reverse();
     var html='<div class="pl-card"><h3>Totals</h3><p>Subscribers: <b>'+d.subscriberCount+'</b> · Alert signups: <b>'+d.alertCount+'</b></p>'+

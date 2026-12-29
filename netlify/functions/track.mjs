@@ -14,6 +14,7 @@ const EVENTS = new Set([
   "guide_view",
   "share_visit",
   "share_plan_yours",
+  "chat_open",
 ]);
 
 export default async (req) => {

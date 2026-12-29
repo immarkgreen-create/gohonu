@@ -552,3 +552,36 @@ html,body{overflow-x:clip}
 /* ebook lead magnet variant */
 .alerts-box--ebook{background:linear-gradient(100deg,#0e9488,#067a6c)}
 .eb-optin{display:flex;gap:8px;font-size:.82rem;color:#d8efec;align-items:flex-start}
+
+/* ===================== Honu assistant widget ===================== */
+#honu-root{position:fixed;right:16px;bottom:18px;z-index:300;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+@media (max-width:760px){#honu-root{bottom:74px}}
+#honu-btn{width:58px;height:58px;border-radius:50%;border:none;background:linear-gradient(140deg,#0e9488,#0a7ea4);font-size:30px;cursor:pointer;box-shadow:0 6px 18px rgba(6,48,63,.35);transition:transform .2s;display:block;margin-left:auto}
+#honu-btn:hover{transform:scale(1.08)}
+.honu-btn--wave{animation:honu-swim .9s ease-out, honu-bob 2.4s ease-in-out .9s 3}
+@keyframes honu-swim{from{transform:translateX(120px) rotate(-20deg);opacity:0}to{transform:translateX(0) rotate(0);opacity:1}}
+@keyframes honu-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px) rotate(-6deg)}}
+#honu-bubble[hidden]{display:none!important}
+#honu-bubble{position:absolute;right:0;bottom:70px;background:#fff;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(6,48,63,.25);padding:12px 34px 12px 14px;width:240px;font-size:.92rem;color:#0b2733;cursor:pointer;animation:honu-swim .5s ease-out}
+#honu-bubble-x{position:absolute;top:4px;right:8px;border:none;background:none;font-size:18px;color:#8aa0ab;cursor:pointer}
+#honu-panel[hidden]{display:none!important}
+#honu-panel{position:absolute;right:0;bottom:70px;width:min(370px,calc(100vw - 32px));height:min(540px,70vh);background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(6,48,63,.35);display:flex;flex-direction:column;overflow:hidden}
+#honu-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(100deg,#06303f,#0a7ea4);color:#fff}
+#honu-head small{display:block;color:#bfe3ec;font-size:.72rem}
+#honu-head .honu-face{font-size:26px}
+#honu-close{margin-left:auto;border:none;background:none;color:#fff;font-size:22px;cursor:pointer}
+#honu-msgs{flex:1;overflow-y:auto;padding:12px;background:#eef4f6}
+.honu-m{max-width:85%;padding:9px 12px;border-radius:14px;margin:6px 0;font-size:.92rem;line-height:1.45;word-wrap:break-word}
+.honu-m--assistant{background:#fff;color:#22333b;border-bottom-left-radius:4px;box-shadow:0 1px 3px rgba(6,48,63,.08)}
+.honu-m--user{background:#0a7ea4;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.honu-m a{color:#0a7ea4;font-weight:700}
+.honu-m--user a{color:#d2f5ef}
+.honu-typing{color:#8aa0ab;font-style:italic}
+#honu-chips{padding:0 12px;background:#eef4f6;display:flex;flex-wrap:wrap;gap:6px}
+.honu-chip{border:1.5px solid #cfdbe2;background:#fff;border-radius:999px;padding:6px 11px;font-size:.78rem;color:#33454e;cursor:pointer}
+.honu-chip:hover{border-color:#0a7ea4;color:#065d79}
+#honu-form{display:flex;gap:8px;padding:10px 12px;background:#eef4f6}
+#honu-in{flex:1;padding:11px;border:1px solid #cfdbe2;border-radius:999px;font-size:.95rem;outline:none}
+#honu-in:focus{border-color:#0a7ea4}
+#honu-form button{width:42px;height:42px;border-radius:50%;border:none;background:#0e9488;color:#fff;font-size:16px;cursor:pointer}
+#honu-foot{padding:6px 12px 10px;background:#eef4f6;font-size:.66rem;color:#8aa0ab;text-align:center}
