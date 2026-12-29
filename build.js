@@ -390,7 +390,7 @@ function nav() {
   ).join("");
   return `<header class="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="/"><img class="brand-logo" src="/assets/img/logo.png?v=${ICON_VER}" alt="" width="34" height="34"> Go<em>Honu</em></a>
+    <a class="brand" href="/"><img class="brand-logo" src="/assets/img/logo.png?v=${ICON_VER}" alt="" width="34" height="34"><span class="brand-word">Go<em>Honu</em></span></a>
     <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
     <nav class="nav-links">
       ${prod}
@@ -423,7 +423,7 @@ function footer() {
   return `<footer class="footer">
   <div class="wrap footer-grid">
     <div>
-      <div class="brand brand--footer"><img class="brand-logo" src="/assets/img/logo.png?v=${ICON_VER}" alt="" width="34" height="34"> Go<em>Honu</em></div>
+      <div class="brand brand--footer"><img class="brand-logo" src="/assets/img/logo.png?v=${ICON_VER}" alt="" width="34" height="34"><span class="brand-word">Go<em>Honu</em></span></div>
       <p class="muted">${esc(SITE.tagline)}</p>
       <p class="muted" style="font-size:.82rem">Hand-picked Hawaii — booked with trusted partners.</p>
     </div>
