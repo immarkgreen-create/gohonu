@@ -1473,7 +1473,7 @@ function ebookBox(slug) {
     <button type="submit">Email me the guide</button>
   </form>
   <label class="eb-optin"><input type="checkbox" checked> Also send me occasional Hawaii tips &amp; deals</label>
-  <div class="alerts-done" hidden>📬 Sent! Check your inbox for the download link.</div>
+  <div class="alerts-done" hidden>📬 Sent! Check your inbox — or <a href="/guide/" style="color:#7ee8d8">start reading now →</a></div>
 </div>
 <script>(function(){var b=document.getElementById('${id}');if(!b||b.__gh)return;b.__gh=1;var f=b.querySelector('form');
 f.addEventListener('submit',function(e){e.preventDefault();var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
@@ -1650,6 +1650,123 @@ function worldAreaGuide(slug) {
       <div class="area-links"><a href="/stays/${slug}/">See stays →</a> <a href="/plan/?dest=${slug}&area=${encodeURIComponent(a.name)}">Plan around here →</a></div></div>`
     )
     .join("")}</div></section>`;
+}
+
+// Interactive flipbook reader for the Hawaii Planning Guide (/guide/).
+// Mobile-first: portrait = single page + swipe; desktop = two-page spread.
+// Pages lazy-load in a ±3 window so phones never pull the whole 16MB.
+function flipbookPage() {
+  let pages = 0;
+  try {
+    pages = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "flipbook.json"), "utf8")).pages;
+  } catch {
+    return null;
+  }
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>The Hawaii Planning Guide — GoHonu</title>
+<meta name="description" content="GoHonu's free 85-page Hawaii Planning Guide — read it like a book.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="The Hawaii Planning Guide 🐢 — free from GoHonu">
+<meta property="og:description" content="Four islands, every kind of trip: reservations, neighborhoods, honest picks. Read it like a book.">
+<meta property="og:image" content="${SITE.domain}/assets/img/flipbook/page-001.jpg">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+${SITE.ga4Id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga4Id}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.ga4Id}');</script>` : ""}
+<script src="/assets/js/vendor/page-flip.browser.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#06303f;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow:hidden}
+.fb-top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#06303f;color:#fff}
+.fb-top a.brand{color:#fff;text-decoration:none;font-weight:800;font-size:17px}
+.fb-top a.brand em{color:#7ee8d8;font-style:normal}
+.fb-count{color:#8fc3d4;font-size:12px;margin-left:auto}
+.fb-dl{background:#0e9488;color:#fff;text-decoration:none;font-weight:700;font-size:12px;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.fb-stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:58px 8px 64px}
+#book-wrap{margin:0 auto;overflow:hidden}
+.fb-page{background:#fff;box-shadow:0 0 8px rgba(0,0,0,.3)}
+.fb-page img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.fb-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:center;gap:16px;padding:10px;background:#06303f}
+.fb-btn{width:46px;height:46px;border-radius:50%;border:none;background:#0a7ea4;color:#fff;font-size:20px;cursor:pointer}
+.fb-btn:disabled{opacity:.35}
+.fb-cta{color:#7ee8d8;font-weight:700;font-size:13px;text-decoration:none}
+.fb-hint{position:fixed;bottom:72px;left:0;right:0;text-align:center;color:#8fc3d4;font-size:12px;pointer-events:none;transition:opacity .5s}
+</style>
+</head>
+<body>
+<div class="fb-top">
+  <a class="brand" href="/">🐢 Go<em>Honu</em></a>
+  <span class="fb-count"><span id="fb-cur">1</span> / ${pages}</span>
+  <a class="fb-dl" href="/assets/downloads/gohonu-hawaii-guide.pdf" download>⬇️ PDF</a>
+</div>
+<div class="fb-stage"><div id="book-wrap"><div id="book"></div></div></div>
+<div class="fb-hint" id="fb-hint">swipe or tap the corners to turn the page 🐢</div>
+<div class="fb-nav">
+  <button class="fb-btn" id="fb-prev" aria-label="Previous page">‹</button>
+  <a class="fb-cta" href="/plan/?utm_source=flipbook&utm_medium=guide">🪄 Build my day-by-day plan →</a>
+  <button class="fb-btn" id="fb-next" aria-label="Next page">›</button>
+</div>
+<script>
+(function(){
+  var N=${pages};
+  var el=document.getElementById('book-wrap');
+  var RATIO=430/645;
+  var book=null, curPage=0;
+  // Fit the stage and (re)build the book with page size clamped to what fits.
+  function dims(){
+    var availW=window.innerWidth-16, availH=window.innerHeight-58-64-12;
+    var spread=1; // single-page book at every size — reliable + identical UX across devices
+    var pageH=Math.min(availH, (availW/spread)/RATIO);
+    var pageW=pageH*RATIO;
+    return {w:Math.floor(pageW), h:Math.floor(pageH), spread:spread};
+  }
+  function build(){
+    var d=dims();
+    el.style.width=(d.w*d.spread)+'px'; el.style.height=d.h+'px';
+    if(book){try{book.destroy();}catch(e){} document.getElementById('book').innerHTML='';}
+    book=new St.PageFlip(document.getElementById('book'),{width:d.w,height:d.h,size:'fixed',
+      showCover:true,usePortrait:d.spread===1,maxShadowOpacity:.3,mobileScrollSupport:false,flippingTime:650});
+    book.loadFromHTML(makePages());
+    book.on('flip',onFlip);
+    if(curPage>0) book.turnToPage(curPage);
+  }
+  var rT; window.addEventListener('resize',function(){clearTimeout(rT);rT=setTimeout(build,250);});
+  function makePages(){
+    var pagesHtml=[];
+    for(var i=1;i<=N;i++){pagesHtml.push('<div class="fb-page" data-density="'+((i===1||i===N)?'hard':'soft')+'"><img data-i="'+i+'" alt="Page '+i+'"></div>');}
+    var holder=document.createElement('div');holder.innerHTML=pagesHtml.join('');
+    return holder.children;
+  }
+  function src(i){return '/assets/img/flipbook/page-'+String(i).padStart(3,'0')+'.jpg';}
+  function ensure(center){
+    document.querySelectorAll('.fb-page img').forEach(function(im){
+      var i=+im.getAttribute('data-i');
+      if(Math.abs(i-center)<=4 && !im.src) im.src=src(i);
+    });
+  }
+  var cur=document.getElementById('fb-cur'), hint=document.getElementById('fb-hint');
+  function onFlip(e){
+    var p=e.data+1; curPage=e.data;
+    cur.textContent=p;
+    ensure(p);
+    hint.style.opacity=0;
+    document.getElementById('fb-prev').disabled=(e.data===0);
+    document.getElementById('fb-next').disabled=(e.data>=N-1);
+  }
+  build();
+  ensure(1);
+  document.getElementById('fb-prev').addEventListener('click',function(){book.flipPrev();});
+  document.getElementById('fb-next').addEventListener('click',function(){book.flipNext();});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')book.flipNext();if(e.key==='ArrowLeft')book.flipPrev();});
+  document.getElementById('fb-prev').disabled=true;
+  setTimeout(function(){hint.style.opacity=0;},8000);
+  try{fetch('/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event:'guide_view',destination:'all'})});}catch(e){}
+})();
+</script>
+<noscript><div style="position:fixed;inset:0;background:#06303f;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px">The flipbook needs JavaScript — <a style="color:#7ee8d8" href="/assets/downloads/gohonu-hawaii-guide.pdf">download the PDF instead</a>.</div></noscript>
+</body>
+</html>`;
 }
 
 function dashboardPage() {
@@ -1936,6 +2053,8 @@ for (const destSlug of Object.keys(DESTS)) {
   }
 }
 write("dashboard/index.html", dashboardPage());
+const flipbook = flipbookPage();
+if (flipbook) write("guide/index.html", flipbook);
 write("packages/index.html", packagesPage());
 write("transfers/index.html", transfersPage());
 write("cars/index.html", carsPage());
@@ -1992,7 +2111,7 @@ write(
     .map((u) => `  <url><loc>${u}</loc></url>`)
     .join("\n")}\n</urlset>\n`
 );
-write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /dashboard/\nDisallow: /p/\nSitemap: ${SITE.domain}/sitemap.xml\n`);
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /dashboard/\nDisallow: /p/\nDisallow: /guide/\nSitemap: ${SITE.domain}/sitemap.xml\n`);
 
 // ---------- PWA: installable app (manifest + service worker + offline page) ----------
 write(

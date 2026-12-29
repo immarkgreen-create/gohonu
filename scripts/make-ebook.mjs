@@ -17,6 +17,31 @@ const SITE = J("data/tours.json").site;
 const CURATED = J("data/tours.json").tours;
 
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/* ---------- photo picks from the live FareHarbor catalog + ratings ---------- */
+const FH = J("data/fareharbor.json").tours.filter((t) => t.image);
+const RATINGS = J("data/ratings.json");
+const score = (t) => {
+  const r = RATINGS[(t.company || "").toLowerCase()] || {};
+  return (r.rating || 0) * Math.log10((r.reviews || 0) + 10);
+};
+FH.sort((a, b) => score(b) - score(a));
+const usedImages = new Set();
+function photoFor(islandName, categories = [], keywords = []) {
+  const kw = keywords.map((k) => k.toLowerCase());
+  const pool = FH.filter((t) => t.island === islandName && !usedImages.has(t.image));
+  const hit =
+    pool.find((t) => categories.includes(t.category)) ||
+    pool.find((t) => kw.some((k) => t.name.toLowerCase().includes(k))) ||
+    pool[0];
+  if (!hit) return null;
+  usedImages.add(hit.image);
+  return hit.image;
+}
+const img = (url, h = "2.1in", caption = "") =>
+  url
+    ? `<div class="phwrap"><img class="ph" style="height:${h}" src="${esc(url)}">${caption ? `<div class="phcap">${esc(caption)}</div>` : ""}</div>`
+    : "";
 const ISLANDS = [
   ["oahu", "Oahu"],
   ["maui", "Maui"],
@@ -62,6 +87,10 @@ p { margin: 6px 0; }
 .footer-note { color: #7a8b93; font-size: 9.5px; margin-top: 20px; }
 a { color: #0a7ea4; text-decoration: none; }
 .pick { margin: 5px 0; padding-left: 14px; text-indent: -14px; }
+.phwrap { margin: 10px 0; page-break-inside: avoid; }
+.ph { width: 100%; object-fit: cover; border-radius: 10px; display: block; }
+.phcap { font-size: 8.5px; color: #7a8b93; margin-top: 3px; font-family: Arial, sans-serif; }
+.coverph { width: 100%; height: 1.9in; object-fit: cover; border-radius: 10px; margin-top: 26px; opacity: .92; }
 `;
 
 function reservationsBox(slug) {
@@ -89,9 +118,12 @@ function localPicks(islandName) {
 }
 
 function chapter(slug, name, typeSlug, g, type) {
+  const dcfg = CFG.destinations[slug];
+  const photo = photoFor(dcfg.islandLabel || name, g.pickCategories || [], g.pickKeywords || []);
   return `<div class="chapter">
   <div class="kicker">${esc(name)} · ${esc(type.label)}</div>
   <h1 class="ch">${esc(g.title)}</h1>
+  ${img(photo, "1.8in")}
   ${g.intro.map((p) => `<p class="lead">${esc(p)}</p>`).join("")}
   ${g.sections.map((s) => `<h2>${esc(s.heading)}</h2><p>${esc(s.body)}</p>`).join("")}
   <div class="tipbox"><h4>Quick tips</h4><ul>${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
@@ -104,9 +136,11 @@ function chapter(slug, name, typeSlug, g, type) {
 function islandSection(slug, name) {
   const d = CFG.destinations[slug];
   const g = GUIDES[slug];
+  const hero = photoFor(d.islandLabel || name, ["Boat Tour", "Snorkel", "Sightseeing Tour"], ["beach", "sunset", "coast"]);
   return `<div class="chapter">
   <div class="kicker">Island guide</div>
   <h1 class="ch">${esc(name)}</h1>
+  ${img(hero, "2.4in")}
   <p class="lead">${esc(d.seasons)}</p>
   <p><b>Getting around:</b> ${esc(d.driveNote)}</p>
   ${reservationsBox(slug)}
@@ -141,6 +175,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</st
   <h1>The Hawaii Planning Guide</h1>
   <div class="sub">Four islands, every kind of trip — by the locals at GoHonu.<br>Reservations, neighborhoods, honest picks, and the mistakes to skip.</div>
   <div class="brand">Go<em>Honu</em> · gohonu.com</div>
+  ${(() => { const c = photoFor("Oahu", [], ["sunset", "catamaran", "sail", "waikiki", "beach"]); return c ? `<img class="coverph" src="${esc(c)}">` : ""; })()}
 </div>
 ${toc}
 ${cheatsheet}

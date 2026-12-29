@@ -51,7 +51,8 @@ export default async (req) => {
       <div style="font-size:22px;font-weight:800;color:#0b2733;padding:8px 0">🐢 Go<span style="color:#0e9488">Honu</span></div>
       <h1 style="color:#0b2733;font-size:20px">Here's your Hawaii Planning Guide</h1>
       <p style="color:#41525a;font-size:15px;line-height:1.5">84 pages of the stuff we tell our own friends: the reservation cheat-sheet (Hanauma, Diamond Head, Haleakalā sunrise…), where to stay on each island, and honest plans for toddlers, rainy days, cruise days, budgets and honeymoons.</p>
-      <p style="margin:22px 0"><a href="${site.domain}/assets/downloads/gohonu-hawaii-guide.pdf?utm_source=email&utm_medium=leadmagnet" style="display:inline-block;background:#0a7ea4;color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:14px 24px;border-radius:10px">⬇️ Download the guide (PDF)</a></p>
+      <p style="margin:22px 0"><a href="${site.domain}/guide/?utm_source=email&utm_medium=leadmagnet" style="display:inline-block;background:#0a7ea4;color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:14px 24px;border-radius:10px">📖 Read the guide</a></p>
+      <p style="color:#8aa0ab;font-size:13px">Prefer a file? <a href="${site.domain}/assets/downloads/gohonu-hawaii-guide.pdf?utm_source=email&utm_medium=leadmagnet" style="color:#0a7ea4">Download the PDF</a>.</p>
       <p style="color:#41525a;font-size:14px">When your dates are set, let our free planner turn it into a day-by-day itinerary: <a href="${site.domain}/plan/?utm_source=email&utm_medium=leadmagnet" style="color:#0a7ea4;font-weight:700">gohonu.com/plan</a></p>
       <p style="font-size:12px;color:#8aa0ab">${record.tipsOptIn ? "You opted in to occasional GoHonu tips & deals. " : ""}Reply to this email to unsubscribe at any time.</p>
       </div></body></html>`,
