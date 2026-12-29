@@ -26,6 +26,8 @@
   root.innerHTML =
     '<div id="honu-bubble" hidden><span>Aloha, I\'m <b>Honu</b>! 🌺 Ask me anything about Hawaii.</span><button id="honu-bubble-x" aria-label="Dismiss">×</button></div>' +
     '<button id="honu-btn" aria-label="Chat with Honu, our Hawaii assistant"><span id="honu-glyph">🐢</span></button>' +
+    '<div id="honu-walker" hidden><span id="honu-wface"><span id="honu-wglyph">🐢</span></span></div>' +
+    '<button id="honu-stop" hidden aria-label="Stop Honu strolling" title="Stop Honu strolling">✕</button>' +
     '<div id="honu-panel" hidden>' +
     '  <div id="honu-head"><span class="honu-face">🐢</span><div><b>Honu</b><small>GoHonu\'s local Hawaii guide · AI</small></div><button id="honu-close" aria-label="Close">×</button></div>' +
     '  <div id="honu-msgs"></div>' +
@@ -133,32 +135,80 @@
   $("honu-bubble-x").addEventListener("click", function (e) { e.stopPropagation(); $("honu-bubble").hidden = true; try { localStorage.setItem("honu_hi", "1"); } catch (ee) {} });
   $("honu-bubble").addEventListener("click", openPanel);
 
-  // First arrival of the session: Honu walks in across the bottom of the
-  // screen, settles into his corner, then says hi. Once per session (not on
-  // every page), and skipped for reduced-motion users (he just appears).
   function greet() {
     if (!panel.hidden) return;
     $("honu-bubble").hidden = false;
     setTimeout(function () { $("honu-bubble").hidden = true; }, 12000);
   }
+
+  /* ---------- Honu strolls: climbs out of his ball, walks across the screen
+     (slow, waddling), pauses, turns around and walks back into the ball.
+     Happens on arrival + every 5 min, until the user taps ✕ to stop. ---------- */
+  var OUT_MS = 7000, PAUSE_MS = 1100, BACK_MS = 6500, AUTO_MS = 300000;
+  var walking = false, greeted = false, strollTimers = [], autoTimer = null, curAnim = null;
+
+  function endStroll() {
+    strollTimers.forEach(clearTimeout); strollTimers = [];
+    if (curAnim) { try { curAnim.cancel(); } catch (e) {} curAnim = null; }
+    var walker = $("honu-walker"), wface = $("honu-wface");
+    walker.classList.remove("go"); walker.hidden = true;
+    wface.classList.remove("right");
+    $("honu-glyph").style.visibility = "";   // turtle back in the ball
+    $("honu-stop").hidden = true;
+    walking = false;
+    if (!greeted) { greeted = true; greet(); }
+  }
+
+  function stroll() {
+    if (walking || !panel.hidden || document.hidden) return;
+    try { if (localStorage.getItem("honu_nowalk")) return; } catch (e) {}
+    if (!$("honu-walker").animate) return;   // no Web Animations API -> stay in the ball
+    walking = true;
+    var walker = $("honu-walker"), wface = $("honu-wface"), stop = $("honu-stop");
+    var farX = -(window.innerWidth - 92);    // stop ~92px from the left edge
+    var total = OUT_MS + PAUSE_MS + BACK_MS;
+    $("honu-glyph").style.visibility = "hidden"; // empty the ball
+    wface.classList.remove("right");
+    walker.hidden = false; walker.classList.add("go");
+    stop.hidden = false;
+    // one deterministic round-trip: out, pause, back home
+    curAnim = walker.animate([
+      { transform: "translateX(0)", easing: "ease-in" },
+      { transform: "translateX(" + farX + "px)", offset: OUT_MS / total, easing: "linear" },
+      { transform: "translateX(" + farX + "px)", offset: (OUT_MS + PAUSE_MS) / total, easing: "ease-in-out" },
+      { transform: "translateX(0)" },
+    ], { duration: total, fill: "forwards" });
+    // turn to face home at the far side
+    strollTimers.push(setTimeout(function () { wface.classList.add("right"); }, OUT_MS + PAUSE_MS / 2));
+    curAnim.onfinish = endStroll;
+    strollTimers.push(setTimeout(endStroll, total + 500)); // backstop if onfinish is missed
+  }
+
+  // tap the strolling turtle -> bring him home and open the chat
+  $("honu-walker").addEventListener("click", function () { endStroll(); openPanel(); });
+  // tap ✕ -> stop the periodic strolls for good (he still lives in his ball)
+  $("honu-stop").addEventListener("click", function (e) {
+    e.stopPropagation();
+    try { localStorage.setItem("honu_nowalk", "1"); } catch (ee) {}
+    if (autoTimer) clearInterval(autoTimer);
+    endStroll();
+  });
+
   try {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!sessionStorage.getItem("honu_walked")) {
-      sessionStorage.setItem("honu_walked", "1");
-      var btn = $("honu-btn");
-      if (reduce) {
-        setTimeout(greet, 800);
+    var stopped = false;
+    try { stopped = !!localStorage.getItem("honu_nowalk"); } catch (e) {}
+    if (!reduce && !stopped) {
+      if (!sessionStorage.getItem("honu_walked")) {
+        sessionStorage.setItem("honu_walked", "1");
+        setTimeout(stroll, 1200);               // intro stroll on arrival
       } else {
-        setTimeout(function () {
-          btn.classList.add("honu-walking");
-          btn.addEventListener("animationend", function onEnd(e) {
-            if (e.animationName !== "honu-walk") return;
-            btn.removeEventListener("animationend", onEnd);
-            btn.classList.remove("honu-walking");
-            greet();
-          });
-        }, 900);
+        setTimeout(greet, 800);                 // returning page: just a hello
+        greeted = true;
       }
+      autoTimer = setInterval(stroll, AUTO_MS);  // ...then every 5 minutes
+    } else {
+      setTimeout(greet, 800);
     }
   } catch (e) {}
 })();
