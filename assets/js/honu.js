@@ -25,7 +25,7 @@
   root.id = "honu-root";
   root.innerHTML =
     '<div id="honu-bubble" hidden><span>Aloha, I\'m <b>Honu</b>! 🌺 Ask me anything about Hawaii.</span><button id="honu-bubble-x" aria-label="Dismiss">×</button></div>' +
-    '<button id="honu-btn" aria-label="Chat with Honu, our Hawaii assistant">🐢</button>' +
+    '<button id="honu-btn" aria-label="Chat with Honu, our Hawaii assistant"><span id="honu-glyph">🐢</span></button>' +
     '<div id="honu-panel" hidden>' +
     '  <div id="honu-head"><span class="honu-face">🐢</span><div><b>Honu</b><small>GoHonu\'s local Hawaii guide · AI</small></div><button id="honu-close" aria-label="Close">×</button></div>' +
     '  <div id="honu-msgs"></div>' +
@@ -133,17 +133,32 @@
   $("honu-bubble-x").addEventListener("click", function (e) { e.stopPropagation(); $("honu-bubble").hidden = true; try { localStorage.setItem("honu_hi", "1"); } catch (ee) {} });
   $("honu-bubble").addEventListener("click", openPanel);
 
-  // first-visit greeting: turtle swims in, bubble appears after a beat
+  // First arrival of the session: Honu walks in across the bottom of the
+  // screen, settles into his corner, then says hi. Once per session (not on
+  // every page), and skipped for reduced-motion users (he just appears).
+  function greet() {
+    if (!panel.hidden) return;
+    $("honu-bubble").hidden = false;
+    setTimeout(function () { $("honu-bubble").hidden = true; }, 12000);
+  }
   try {
-    if (!localStorage.getItem("honu_hi")) {
-      setTimeout(function () {
-        if (panel.hidden) {
-          $("honu-bubble").hidden = false;
-          $("honu-btn").classList.add("honu-btn--wave");
-          localStorage.setItem("honu_hi", "1");
-          setTimeout(function () { $("honu-bubble").hidden = true; }, 12000);
-        }
-      }, 4000);
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!sessionStorage.getItem("honu_walked")) {
+      sessionStorage.setItem("honu_walked", "1");
+      var btn = $("honu-btn");
+      if (reduce) {
+        setTimeout(greet, 800);
+      } else {
+        setTimeout(function () {
+          btn.classList.add("honu-walking");
+          btn.addEventListener("animationend", function onEnd(e) {
+            if (e.animationName !== "honu-walk") return;
+            btn.removeEventListener("animationend", onEnd);
+            btn.classList.remove("honu-walking");
+            greet();
+          });
+        }, 900);
+      }
     }
   } catch (e) {}
 })();

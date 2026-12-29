@@ -556,11 +556,17 @@ html,body{overflow-x:clip}
 /* ===================== Honu assistant widget ===================== */
 #honu-root{position:fixed;right:16px;bottom:18px;z-index:300;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
 @media (max-width:760px){#honu-root{bottom:74px}}
-#honu-btn{width:58px;height:58px;border-radius:50%;border:none;background:linear-gradient(140deg,#0e9488,#0a7ea4);font-size:30px;cursor:pointer;box-shadow:0 6px 18px rgba(6,48,63,.35);transition:transform .2s;display:block;margin-left:auto}
+#honu-btn{width:58px;height:58px;border-radius:50%;border:none;background:linear-gradient(140deg,#0e9488,#0a7ea4);font-size:30px;cursor:pointer;box-shadow:0 6px 18px rgba(6,48,63,.35);transition:transform .2s;display:flex;align-items:center;justify-content:center;margin-left:auto;padding:0;overflow:hidden}
 #honu-btn:hover{transform:scale(1.08)}
-.honu-btn--wave{animation:honu-swim .9s ease-out, honu-bob 2.4s ease-in-out .9s 3}
+#honu-glyph{display:inline-block;line-height:1}
+/* Honu walks in from off-screen-left, across the bottom, to his home corner. */
+.honu-walking{animation:honu-walk 3.7s cubic-bezier(.33,.66,.4,1) forwards}
+@keyframes honu-walk{from{transform:translateX(calc(-100vw + 16px))}to{transform:translateX(0)}}
+/* ...waddling as he goes (bob + tilt), facing the way he's travelling. */
+.honu-walking #honu-glyph{animation:honu-waddle .46s ease-in-out infinite}
+@keyframes honu-waddle{0%,100%{transform:scaleX(-1) translateY(0) rotate(-8deg)}50%{transform:scaleX(-1) translateY(-5px) rotate(8deg)}}
 @keyframes honu-swim{from{transform:translateX(120px) rotate(-20deg);opacity:0}to{transform:translateX(0) rotate(0);opacity:1}}
-@keyframes honu-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){.honu-walking,.honu-walking #honu-glyph{animation:none}}
 #honu-bubble[hidden]{display:none!important}
 #honu-bubble{position:absolute;right:0;bottom:70px;background:#fff;border-radius:14px 14px 4px 14px;box-shadow:0 8px 24px rgba(6,48,63,.25);padding:12px 34px 12px 14px;width:240px;font-size:.92rem;color:#0b2733;cursor:pointer;animation:honu-swim .5s ease-out}
 #honu-bubble-x{position:absolute;top:4px;right:8px;border:none;background:none;font-size:18px;color:#8aa0ab;cursor:pointer}
