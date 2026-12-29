@@ -548,3 +548,7 @@ html,body{overflow-x:clip}
 .pl-capture .pl-optin{color:#d8efec;margin-top:10px}
 .pl-capture-note{font-size:.76rem;color:#bcdeda;margin-top:6px}
 .pl-sent{font-weight:700;color:#166534;background:#e9f9ef;border-radius:9px;padding:10px 14px}
+
+/* ebook lead magnet variant */
+.alerts-box--ebook{background:linear-gradient(100deg,#0e9488,#067a6c)}
+.eb-optin{display:flex;gap:8px;font-size:.82rem;color:#d8efec;align-items:flex-start}

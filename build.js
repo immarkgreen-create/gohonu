@@ -677,6 +677,7 @@ ${perIsland
 </section>`
     )
     .join("")}
+${ebookBox("")}
 <section class="band"><div class="wrap section">
   <div class="section-head"><div><span class="kicker">Simple &amp; transparent</span><h2>How booking works</h2></div></div>
   ${howBookingWorks()}
@@ -703,6 +704,7 @@ function islandPage(island) {
 ${plannerCTA(slugifyIsland(island), island)}
 <section class="wrap" style="margin-top:16px"><a class="todo-cta todo-cta--alt" href="/stays/${slugifyIsland(island)}/"><span class="todo-ic">🏨</span><span class="todo-txt"><b>Where to stay in ${esc(island)}</b><small>Hand-picked hotels & live prices</small></span><span class="todo-arrow">→</span></a></section>
 ${guidesStrip(slugifyIsland(island), island)}
+${ebookBox(slugifyIsland(island))}
 ${USE_FH ? filterBar(tours) : ""}
 <section class="wrap section">${gridFor(tours)}</section>
 ${USE_FH ? filterScript() : ""}
@@ -1454,6 +1456,26 @@ f.addEventListener('submit',function(e){e.preventDefault();var em=f.querySelecto
 fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,type:f.getAttribute('data-type'),destination:'${slug}',startDate:dt?dt.value:''})}).then(function(r){if(r.ok){f.hidden=true;f.parentElement.querySelector('.alerts-done').hidden=false;if(window.__ghTrack)__ghTrack('alert_signup',{destination:'${slug}'});fetch('/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event:'alert_signup',destination:'${slug}'})});}});});})();</script>`;
 }
 
+// Free-ebook lead magnet (email-gated; delivered by email via /api/subscribe).
+function ebookBox(slug) {
+  const id = `eb-${slug || "all"}`;
+  return `<section class="wrap section"><div class="alerts-box alerts-box--ebook" id="${id}">
+  <div><h3>📖 Free: The Hawaii Planning Guide (84-page PDF)</h3>
+  <p class="muted">The reservation cheat-sheet, where to stay on every island, our local picks, and honest plans for toddlers, rainy days, cruise days, budgets &amp; honeymoons — emailed to you free.</p></div>
+  <form class="alerts-form">
+    <input type="email" required placeholder="you@email.com" aria-label="Email">
+    <button type="submit">Email me the guide</button>
+  </form>
+  <label class="eb-optin"><input type="checkbox" checked> Also send me occasional Hawaii tips &amp; deals</label>
+  <div class="alerts-done" hidden>📬 Sent! Check your inbox for the download link.</div>
+</div>
+<script>(function(){var b=document.getElementById('${id}');if(!b||b.__gh)return;b.__gh=1;var f=b.querySelector('form');
+f.addEventListener('submit',function(e){e.preventDefault();var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
+fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:f.querySelector('input').value,type:'hawaii-guide',destination:'${slug || "all"}',tipsOptIn:b.querySelector('.eb-optin input').checked})}).then(function(r){
+if(r.ok){f.hidden=true;b.querySelector('.eb-optin').hidden=true;b.querySelector('.alerts-done').hidden=false;fetch('/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event:'email_captured',destination:'${slug || "all"}'})});}
+else{btn.disabled=false;btn.textContent='Email me the guide';}});});})();</script></section>`;
+}
+
 // Strip of situation-guide chips ("With toddlers", "Rainy day", ...).
 function guidesStrip(slug, name) {
   if (!GUIDES[slug]) return "";
@@ -1572,7 +1594,7 @@ function guidePage(destSlug, type, g) {
   ${guidePicks(destSlug, g)}
 </section>
 ${(g.faq || []).length ? `<section class="wrap section"><div class="section-head"><div><h2>FAQ</h2></div></div><div class="faq">${g.faq.map((f) => `<details class="faq-item"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</div></section>` : ""}
-${alertsBox(destSlug, dest.name)}
+${dest.type === "hawaii-island" ? ebookBox(destSlug) : alertsBox(destSlug, dest.name)}
 ${others.length ? `<section class="wrap section"><div class="section-head"><div><span class="kicker">More ${esc(dest.name)}</span><h2>Other trip shapes</h2></div></div><div class="guide-chips">${others.map((s) => `<a class="guide-chip" href="/guides/${destSlug}/${s.slug}/"><span>${s.icon}</span> ${esc(s.label)}</a>`).join("")}</div></section>` : ""}
 <script>fetch('/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event:'guide_view',destination:'${destSlug}'})}).catch(function(){});</script>`;
   return layout({
