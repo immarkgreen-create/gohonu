@@ -1691,6 +1691,11 @@ ${SITE.ga4Id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=$
 .fb-btn{width:46px;height:46px;border-radius:50%;border:none;background:#0a7ea4;color:#fff;font-size:20px;cursor:pointer}
 .fb-btn:disabled{opacity:.35}
 .fb-cta{color:#7ee8d8;font-weight:700;font-size:13px;text-decoration:none}
+#fb-zoom[hidden]{display:none}
+#fb-zoom{position:fixed;inset:0;z-index:40;background:#021820}
+#fb-zoom-stage{position:absolute;inset:0;overflow:hidden;touch-action:none}
+#fb-zoom-img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none}
+.fb-zoom-bar{position:fixed;bottom:0;left:0;right:0;z-index:41;display:flex;justify-content:center;gap:12px;padding:10px;background:#06303f}
 .fb-hint{position:fixed;bottom:72px;left:0;right:0;text-align:center;color:#8fc3d4;font-size:12px;pointer-events:none;transition:opacity .5s}
 </style>
 </head>
@@ -1698,10 +1703,20 @@ ${SITE.ga4Id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=$
 <div class="fb-top">
   <a class="brand" href="/">🐢 Go<em>Honu</em></a>
   <span class="fb-count"><span id="fb-cur">1</span> / ${pages}</span>
-  <a class="fb-dl" href="/assets/downloads/gohonu-hawaii-guide.pdf" download>⬇️ PDF</a>
+  <button class="fb-dl" id="fb-zoom-btn" style="border:none;cursor:pointer">🔍 Zoom</button>\n  <a class="fb-dl" href="/assets/downloads/gohonu-hawaii-guide.pdf" download>⬇️ PDF</a>
 </div>
 <div class="fb-stage"><div id="book-wrap"><div id="book"></div></div></div>
-<div class="fb-hint" id="fb-hint">swipe or tap the corners to turn the page 🐢</div>
+<div class="fb-hint" id="fb-hint">swipe to turn · tap the page to zoom 🐢</div>
+<div id="fb-zoom" hidden>
+  <div id="fb-zoom-stage"><img id="fb-zoom-img" alt="Zoomed page"></div>
+  <div class="fb-zoom-bar">
+    <button class="fb-btn" id="fbz-prev" aria-label="Previous page">‹</button>
+    <button class="fb-btn" id="fbz-out" aria-label="Zoom out">−</button>
+    <button class="fb-btn" id="fbz-in" aria-label="Zoom in">+</button>
+    <button class="fb-btn" id="fbz-next" aria-label="Next page">›</button>
+    <button class="fb-btn" id="fbz-close" aria-label="Close zoom" style="background:#b3261e">✕</button>
+  </div>
+</div>
 <div class="fb-nav">
   <button class="fb-btn" id="fb-prev" aria-label="Previous page">‹</button>
   <a class="fb-cta" href="/plan/?utm_source=flipbook&utm_medium=guide">🪄 Build my day-by-day plan →</a>
@@ -1726,7 +1741,8 @@ ${SITE.ga4Id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=$
     el.style.width=(d.w*d.spread)+'px'; el.style.height=d.h+'px';
     if(book){try{book.destroy();}catch(e){} document.getElementById('book').innerHTML='';}
     book=new St.PageFlip(document.getElementById('book'),{width:d.w,height:d.h,size:'fixed',
-      showCover:true,usePortrait:d.spread===1,maxShadowOpacity:.3,mobileScrollSupport:false,flippingTime:650});
+      showCover:true,usePortrait:d.spread===1,maxShadowOpacity:.3,mobileScrollSupport:false,flippingTime:650,
+      useMouseEvents:false,clickEventForward:false});
     book.loadFromHTML(makePages());
     book.on('flip',onFlip);
     if(curPage>0) book.turnToPage(curPage);
@@ -1762,6 +1778,83 @@ ${SITE.ga4Id ? `<script async src="https://www.googletagmanager.com/gtag/js?id=$
   build();
   ensure(1);
   window.__fb={next:function(){book.flipNext();},page:function(){return book.getCurrentPageIndex();}};
+
+  /* ---- our own gestures: swipe = turn, corner tap = turn, center tap = zoom ---- */
+  (function(){
+    var sx=0,sy=0,st=0;
+    el.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now();},{passive:true});
+    el.addEventListener('touchend',function(e){
+      var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+      if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?book.flipNext():book.flipPrev();return;}
+      if(Math.abs(dx)<12&&Math.abs(dy)<12&&Date.now()-st<400)handleTap(t.clientX);
+    },{passive:true});
+    el.addEventListener('click',function(e){if(!('ontouchstart' in window))handleTap(e.clientX);});
+    function handleTap(x){
+      var r=el.getBoundingClientRect(),rel=(x-r.left)/r.width;
+      if(rel<0.22)book.flipPrev();
+      else if(rel>0.78)book.flipNext();
+      else openZoom();
+    }
+  })();
+
+  /* ---- zoom overlay: pinch, pan, double-tap, buttons ---- */
+  var Z={s:1,tx:0,ty:0,page:1};
+  var zEl=document.getElementById('fb-zoom'),zImg=document.getElementById('fb-zoom-img'),zStage=document.getElementById('fb-zoom-stage');
+  function zApply(){zImg.style.transform='translate('+Z.tx+'px,'+Z.ty+'px) scale('+Z.s+')';}
+  function zFit(){
+    var vw=window.innerWidth,vh=window.innerHeight-66;
+    var iw=zImg.naturalWidth||860,ih=zImg.naturalHeight||1290;
+    var base=Math.min(vw/iw,vh/ih);
+    zImg.style.width=(iw*base)+'px';zImg.style.height=(ih*base)+'px';
+    Z.s=1;Z.tx=(vw-iw*base)/2;Z.ty=(vh-ih*base)/2;zApply();
+  }
+  function zClamp(){
+    var vw=window.innerWidth,vh=window.innerHeight-66;
+    var w=zImg.clientWidth*Z.s,h=zImg.clientHeight*Z.s;
+    Z.tx=w<=vw?(vw-w)/2:Math.min(0,Math.max(vw-w,Z.tx));
+    Z.ty=h<=vh?(vh-h)/2:Math.min(0,Math.max(vh-h,Z.ty));
+  }
+  function zLoad(p){Z.page=Math.min(Math.max(p,1),N);zImg.onload=zFit;zImg.src=src(Z.page);document.getElementById('fb-cur').textContent=Z.page;}
+  function openZoom(){zEl.hidden=false;zLoad(curPage+1);}
+  function closeZoom(){zEl.hidden=true;try{book.turnToPage(Z.page-1);curPage=Z.page-1;ensure(Z.page);}catch(e){}}
+  function zBy(f,cx,cy){
+    var ns=Math.min(4,Math.max(1,Z.s*f));f=ns/Z.s;if(f===1)return;
+    cx=cx!==undefined?cx:window.innerWidth/2;cy=cy!==undefined?cy:(window.innerHeight-66)/2;
+    Z.tx=cx-(cx-Z.tx)*f;Z.ty=cy-(cy-Z.ty)*f;Z.s=ns;zClamp();zApply();
+  }
+  document.getElementById('fb-zoom-btn').addEventListener('click',openZoom);
+  document.getElementById('fbz-close').addEventListener('click',closeZoom);
+  document.getElementById('fbz-in').addEventListener('click',function(){zBy(1.5);});
+  document.getElementById('fbz-out').addEventListener('click',function(){zBy(1/1.5);});
+  document.getElementById('fbz-prev').addEventListener('click',function(){zLoad(Z.page-1);});
+  document.getElementById('fbz-next').addEventListener('click',function(){zLoad(Z.page+1);});
+  (function(){
+    var pts={},lastDist=0,lastTap=0;
+    zStage.addEventListener('pointerdown',function(e){pts[e.pointerId]=[e.clientX,e.clientY];zStage.setPointerCapture(e.pointerId);
+      var now=Date.now();
+      if(Object.keys(pts).length===1){
+        if(now-lastTap<300){ (Z.s>1.2)?zFit():zBy(2.2,e.clientX,e.clientY); lastTap=0; } else lastTap=now;
+      }});
+    zStage.addEventListener('pointermove',function(e){
+      if(!pts[e.pointerId])return;
+      var ids=Object.keys(pts);
+      if(ids.length===2){
+        var other=pts[ids[0]==e.pointerId?ids[1]:ids[0]];
+        var prev=pts[e.pointerId];
+        var d0=Math.hypot(prev[0]-other[0],prev[1]-other[1]);
+        var d1=Math.hypot(e.clientX-other[0],e.clientY-other[1]);
+        if(d0>0)zBy(d1/d0,(e.clientX+other[0])/2,(e.clientY+other[1])/2);
+      } else if(ids.length===1){
+        Z.tx+=e.clientX-pts[e.pointerId][0];Z.ty+=e.clientY-pts[e.pointerId][1];zClamp();zApply();
+      }
+      pts[e.pointerId]=[e.clientX,e.clientY];
+    });
+    function up(e){delete pts[e.pointerId];}
+    zStage.addEventListener('pointerup',up);zStage.addEventListener('pointercancel',up);
+    zStage.addEventListener('wheel',function(e){e.preventDefault();zBy(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY);},{passive:false});
+    window.addEventListener('resize',function(){if(!zEl.hidden)zFit();});
+    document.addEventListener('keydown',function(e){if(zEl.hidden)return;if(e.key==='Escape')closeZoom();if(e.key==='ArrowRight')zLoad(Z.page+1);if(e.key==='ArrowLeft')zLoad(Z.page-1);});
+  })();
   document.getElementById('fb-prev').addEventListener('click',function(){book.flipPrev();});
   document.getElementById('fb-next').addEventListener('click',function(){book.flipNext();});
   document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')book.flipNext();if(e.key==='ArrowLeft')book.flipPrev();});
