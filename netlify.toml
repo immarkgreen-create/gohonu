@@ -3,6 +3,17 @@
   command = "node build.js"
   publish = "public"
 
+# Serverless functions: AI trip planner, alerts, tracking, share pages.
+# Functions read the same data/*.json files the static build uses.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  included_files = ["data/*.json"]
+
+# Daily reservation-window alert emails (no-op until RESEND_API_KEY is set).
+[functions."alerts-cron"]
+  schedule = "@daily"
+
 [[headers]]
   for = "/*"
   [headers.values]

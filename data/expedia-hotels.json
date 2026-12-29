@@ -1,0 +1,1708 @@
+{
+ "maui-wailea-beach-resort-marriott-maui": {
+  "name": "Wailea Beach Resort - Marriott, Maui",
+  "expediaId": "20303",
+  "regionId": "7739",
+  "matchedVia": "stay22-allez"
+ },
+ "maui-hyatt-regency-maui-resort-and-spa": {
+  "name": "Hyatt Regency Maui Resort and Spa",
+  "expediaId": "19207",
+  "regionId": "553248635976424106",
+  "matchedVia": "stay22-allez"
+ },
+ "maui-hyatt-vacation-club-at-ka-anapali-beach": {
+  "name": "Hyatt Vacation Club at Ka’anapali Beach",
+  "expediaId": "23571504",
+  "regionId": "553248635976424106",
+  "matchedVia": "stay22-allez"
+ },
+ "maui-fairmont-kea-lani-maui": {
+  "name": "Fairmont Kea Lani, Maui",
+  "expediaId": "8765",
+  "regionId": "7739",
+  "matchedVia": "stay22-allez"
+ },
+ "maui-grand-wailea-a-waldorf-astoria-resort": {
+  "name": "Grand Wailea, A Waldorf Astoria Resort",
+  "expediaId": "7867",
+  "regionId": "7739",
+  "matchedVia": "stay22-allez"
+ },
+ "maui-four-seasons-resort-maui-at-wailea": {
+  "name": "Four Seasons Resort Maui at Wailea",
+  "expediaId": "14336",
+  "regionId": "7739",
+  "matchedVia": "stay22-allez"
+ },
+ "maui-the-ritz-carlton-maui-kapalua": {
+  "name": "The Ritz-Carlton Maui, Kapalua",
+  "expediaId": "3390",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "maui-andaz-maui-at-wailea-resort-by-hyatt": {
+  "name": "Andaz Maui at Wailea Resort, by Hyatt",
+  "expediaId": "2552",
+  "regionId": "7739",
+  "matchedVia": "stay22-allez"
+ },
+ "kauai-grand-hyatt-kauai-resort-spa": {
+  "name": "Grand Hyatt Kauai Resort & Spa",
+  "expediaId": "22122",
+  "regionId": "800043",
+  "matchedVia": "stay22-allez"
+ },
+ "kauai-the-royal-sonesta-kaua-i-resort-lihue": {
+  "name": "The Royal Sonesta Kaua'i Resort Lihue",
+  "expediaId": "8373",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "kauai-outrigger-kauai-beach-resort-spa": {
+  "name": "OUTRIGGER Kauai Beach Resort & Spa",
+  "expediaId": "583022",
+  "regionId": "553248635976418235",
+  "matchedVia": "stay22-allez"
+ },
+ "kauai-koloa-landing-resort-at-poipu-autograph-": {
+  "name": "Koloa Landing Resort at Poipu, Autograph Collection",
+  "expediaId": "3812333",
+  "regionId": "800043",
+  "matchedVia": "stay22-allez"
+ },
+ "kauai-kauai-shores-hotel": {
+  "name": "Kauai Shores Hotel",
+  "expediaId": "9733",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "kauai-1-hotel-hanalei-bay": {
+  "name": "1 Hotel Hanalei Bay",
+  "expediaId": "21220",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "kauai-hanalei-bay-resort": {
+  "name": "Hanalei Bay Resort",
+  "expediaId": "460385",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "kauai-marriott-s-kaua-i-beach-club": {
+  "name": "Marriott's Kaua'i Beach Club",
+  "expediaId": "119285557",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "big-island-fairmont-orchid": {
+  "name": "Fairmont Orchid",
+  "expediaId": null
+ },
+ "big-island-hilton-waikoloa-village": {
+  "name": "Hilton Waikoloa Village",
+  "expediaId": "19640",
+  "regionId": "183158",
+  "matchedVia": "stay22-allez"
+ },
+ "big-island-royal-kona-resort": {
+  "name": "Royal Kona Resort",
+  "expediaId": "25276",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "big-island-waikoloa-beach-marriott-resort-spa": {
+  "name": "Waikoloa Beach Marriott Resort & Spa",
+  "expediaId": "22600",
+  "regionId": "183158",
+  "matchedVia": "stay22-allez"
+ },
+ "big-island-hilton-grand-vacations-club-kings-land-w": {
+  "name": "Hilton Grand Vacations Club Kings’ Land Waikoloa",
+  "expediaId": "2303745",
+  "regionId": "183158",
+  "matchedVia": "stay22-allez"
+ },
+ "big-island-four-seasons-resort-hualalai": {
+  "name": "Four Seasons Resort Hualalai",
+  "expediaId": "34530014",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "big-island-the-westin-hapuna-beach-resort": {
+  "name": "The Westin Hapuna Beach Resort",
+  "expediaId": "34872",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "big-island-outrigger-kona-resort-spa": {
+  "name": "OUTRIGGER Kona Resort & Spa",
+  "expediaId": "49175916",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "cancun-iberostar-selection-canc-n": {
+  "name": "Iberostar Selection Cancún",
+  "expediaId": "4592689",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "cancun-hilton-cancun-an-all-inclusive-resort": {
+  "name": "Hilton Cancun, an All-Inclusive Resort",
+  "expediaId": "57171807",
+  "regionId": "553248632557170387",
+  "matchedVia": "stay22-allez"
+ },
+ "cancun-marriott-cancun-an-all-inclusive-resort": {
+  "name": "Marriott Cancun, An All-Inclusive Resort",
+  "expediaId": "8385",
+  "regionId": "6282765",
+  "matchedVia": "stay22-allez"
+ },
+ "cancun-jw-marriott-cancun-resort-spa": {
+  "name": "JW Marriott Cancun Resort & Spa",
+  "expediaId": null
+ },
+ "cancun-kempinski-hotel-canc-n": {
+  "name": "Kempinski Hotel Cancún",
+  "expediaId": "25978",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "cancun-nizuc-resort-spa": {
+  "name": "NIZUC Resort & Spa",
+  "expediaId": "5531551",
+  "regionId": "6282765",
+  "matchedVia": "stay22-allez"
+ },
+ "las-vegas-bellagio-hotel-casino": {
+  "name": "Bellagio Hotel & Casino",
+  "expediaId": "140596",
+  "regionId": "2008",
+  "matchedVia": "stay22-allez"
+ },
+ "las-vegas-the-venetian-las-vegas": {
+  "name": "The Venetian Las Vegas",
+  "expediaId": "1443",
+  "regionId": "2008",
+  "matchedVia": "stay22-allez"
+ },
+ "las-vegas-caesars-palace": {
+  "name": "Caesars Palace",
+  "expediaId": "6133862",
+  "regionId": "2008",
+  "matchedVia": "stay22-allez"
+ },
+ "las-vegas-wynn-las-vegas": {
+  "name": "Wynn Las Vegas",
+  "expediaId": "2223789",
+  "regionId": "2008",
+  "matchedVia": "stay22-allez"
+ },
+ "las-vegas-the-cosmopolitan-of-las-vegas": {
+  "name": "The Cosmopolitan of Las Vegas",
+  "expediaId": "3818880",
+  "regionId": "2008",
+  "matchedVia": "stay22-allez"
+ },
+ "las-vegas-mgm-grand": {
+  "name": "MGM Grand",
+  "expediaId": "12628",
+  "regionId": "2008",
+  "matchedVia": "stay22-allez"
+ },
+ "las-vegas-mandalay-bay": {
+  "name": "Mandalay Bay",
+  "expediaId": "203613",
+  "regionId": "2008",
+  "matchedVia": "stay22-allez"
+ },
+ "las-vegas-paris-las-vegas": {
+  "name": "Paris Las Vegas",
+  "expediaId": "200710",
+  "regionId": "2008",
+  "matchedVia": "stay22-allez"
+ },
+ "rome-rome-cavalieri-a-waldorf-astoria-hotel": {
+  "name": "Rome Cavalieri, A Waldorf Astoria Hotel",
+  "expediaId": "14941",
+  "regionId": "6147065",
+  "matchedVia": "stay22-allez"
+ },
+ "rome-anantara-palazzo-naiadi-rome-hotel": {
+  "name": "Anantara Palazzo Naiadi Rome Hotel",
+  "expediaId": "907346",
+  "regionId": "508632",
+  "matchedVia": "stay22-allez"
+ },
+ "rome-hotel-artemide": {
+  "name": "Hotel Artemide",
+  "expediaId": "45856",
+  "regionId": "6168549",
+  "matchedVia": "stay22-allez"
+ },
+ "rome-the-st-regis-rome": {
+  "name": "The St. Regis Rome",
+  "expediaId": "23489",
+  "regionId": "6147590",
+  "matchedVia": "stay22-allez"
+ },
+ "rome-hotel-albergo-del-senato": {
+  "name": "Hotel Albergo del Senato",
+  "expediaId": "579233",
+  "regionId": "6074100",
+  "matchedVia": "stay22-allez"
+ },
+ "rome-the-liberty-boutique-hotel": {
+  "name": "The Liberty Boutique Hotel",
+  "expediaId": "18902554",
+  "regionId": "6185347",
+  "matchedVia": "stay22-allez"
+ },
+ "rome-doubletree-by-hilton-rome-monti": {
+  "name": "DoubleTree by Hilton Rome Monti",
+  "expediaId": null
+ },
+ "rome-rome-marriott-grand-hotel-flora": {
+  "name": "Rome Marriott Grand Hotel Flora",
+  "expediaId": "176324",
+  "regionId": "6046255",
+  "matchedVia": "stay22-allez"
+ },
+ "bali-the-apurva-kempinski-bali": {
+  "name": "The Apurva Kempinski Bali",
+  "expediaId": "27400501",
+  "regionId": "9278",
+  "matchedVia": "stay22-allez"
+ },
+ "bali-the-ritz-carlton-bali": {
+  "name": "The Ritz-Carlton, Bali",
+  "expediaId": "8645024",
+  "regionId": "9278",
+  "matchedVia": "stay22-allez"
+ },
+ "bali-four-seasons-resort-bali-at-jimbaran-bay": {
+  "name": "Four Seasons Resort Bali At Jimbaran Bay",
+  "expediaId": "22185",
+  "regionId": "553248633981698845",
+  "matchedVia": "stay22-allez"
+ },
+ "bali-bvlgari-resort-bali": {
+  "name": "Bvlgari Resort Bali",
+  "expediaId": "1403886",
+  "regionId": "6075014",
+  "matchedVia": "stay22-allez"
+ },
+ "paris-pullman-paris-tour-eiffel": {
+  "name": "Pullman Paris Tour Eiffel",
+  "expediaId": "10872",
+  "regionId": "6161351",
+  "matchedVia": "stay22-allez"
+ },
+ "paris-four-seasons-hotel-george-v-paris": {
+  "name": "Four Seasons Hotel George V, Paris",
+  "expediaId": "6642",
+  "regionId": "6147062",
+  "matchedVia": "stay22-allez"
+ },
+ "paris-hotel-eiffel-seine": {
+  "name": "Hotel Eiffel Seine",
+  "expediaId": "2719",
+  "regionId": "553248634834709124",
+  "matchedVia": "stay22-allez"
+ },
+ "paris-the-peninsula-paris": {
+  "name": "The Peninsula Paris",
+  "expediaId": "8290864",
+  "regionId": "6147475",
+  "matchedVia": "stay22-allez"
+ },
+ "paris-ritz-paris": {
+  "name": "Ritz Paris",
+  "expediaId": "21972",
+  "regionId": "6063733",
+  "matchedVia": "stay22-allez"
+ },
+ "paris-h-tel-de-crillon-a-rosewood-hotel": {
+  "name": "Hôtel de Crillon, A Rosewood Hotel",
+  "expediaId": "26025",
+  "regionId": "6065271",
+  "matchedVia": "stay22-allez"
+ },
+ "paris-shangri-la-paris": {
+  "name": "Shangri-La Paris",
+  "expediaId": "4028607",
+  "regionId": "508575",
+  "matchedVia": "stay22-allez"
+ },
+ "paris-le-bristol-paris-oetker-hotels": {
+  "name": "Le Bristol Paris, Oetker Hotels",
+  "expediaId": "2529",
+  "regionId": "6161607",
+  "matchedVia": "stay22-allez"
+ },
+ "london-the-savoy": {
+  "name": "The Savoy",
+  "expediaId": "27158",
+  "regionId": "6144907",
+  "matchedVia": "stay22-allez"
+ },
+ "london-park-plaza-london-westminster-bridge": {
+  "name": "Park Plaza London Westminster Bridge",
+  "expediaId": "3113039",
+  "regionId": "508423",
+  "matchedVia": "stay22-allez"
+ },
+ "london-the-ritz-london": {
+  "name": "The Ritz London",
+  "expediaId": "28146",
+  "regionId": "6251516",
+  "matchedVia": "stay22-allez"
+ },
+ "london-the-ned-london": {
+  "name": "The Ned London",
+  "expediaId": "24991201",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "london-the-langham-london": {
+  "name": "The Langham, London",
+  "expediaId": "22099",
+  "regionId": "6258847",
+  "matchedVia": "stay22-allez"
+ },
+ "london-the-landmark-london": {
+  "name": "The Landmark London",
+  "expediaId": "438653",
+  "regionId": "800053",
+  "matchedVia": "stay22-allez"
+ },
+ "london-the-dorchester": {
+  "name": "The Dorchester",
+  "expediaId": "21208",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "london-royal-lancaster-london": {
+  "name": "Royal Lancaster London",
+  "expediaId": "518026",
+  "regionId": "553248635976382417",
+  "matchedVia": "stay22-allez"
+ },
+ "tokyo-hotel-chinzanso-tokyo": {
+  "name": "Hotel Chinzanso Tokyo",
+  "expediaId": "5394230",
+  "regionId": "553248635976382963",
+  "matchedVia": "stay22-allez"
+ },
+ "tokyo-hilton-tokyo": {
+  "name": "Hilton Tokyo",
+  "expediaId": "22597",
+  "regionId": "553248635976008512",
+  "matchedVia": "stay22-allez"
+ },
+ "tokyo-mandarin-oriental-tokyo": {
+  "name": "Mandarin Oriental, Tokyo",
+  "expediaId": "1340774",
+  "regionId": "553248635070802333",
+  "matchedVia": "stay22-allez"
+ },
+ "tokyo-park-hyatt-tokyo": {
+  "name": "Park Hyatt Tokyo",
+  "expediaId": "969939",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "tokyo-the-ritz-carlton-tokyo": {
+  "name": "The Ritz-Carlton, Tokyo",
+  "expediaId": "1583214",
+  "regionId": "6182196",
+  "matchedVia": "stay22-allez"
+ },
+ "tokyo-grand-hyatt-tokyo": {
+  "name": "Grand Hyatt Tokyo",
+  "expediaId": "2167",
+  "regionId": "553248635976008512",
+  "matchedVia": "stay22-allez"
+ },
+ "tokyo-the-peninsula-tokyo": {
+  "name": "The Peninsula Tokyo",
+  "expediaId": "1631412",
+  "regionId": "6340535",
+  "matchedVia": "stay22-allez"
+ },
+ "tokyo-shangri-la-tokyo": {
+  "name": "Shangri-La Tokyo",
+  "expediaId": "2434355",
+  "regionId": "6048265",
+  "matchedVia": "stay22-allez"
+ },
+ "new-york-the-plaza": {
+  "name": "The Plaza",
+  "expediaId": "28044",
+  "regionId": "6141747",
+  "matchedVia": "stay22-allez"
+ },
+ "new-york-four-seasons-hotel-new-york-downtown": {
+  "name": "Four Seasons Hotel New York Downtown",
+  "expediaId": "14747",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "new-york-waldorf-astoria-new-york": {
+  "name": "Waldorf Astoria New York",
+  "expediaId": "19782",
+  "regionId": "553248635997467671",
+  "matchedVia": "stay22-allez"
+ },
+ "new-york-four-seasons-hotel-new-york": {
+  "name": "Four Seasons Hotel New York",
+  "expediaId": "14747",
+  "regionId": "6176877",
+  "matchedVia": "stay22-allez"
+ },
+ "new-york-the-ritz-carlton-new-york-nomad": {
+  "name": "The Ritz-Carlton New York, NoMad",
+  "expediaId": "72283631",
+  "regionId": "6176767",
+  "matchedVia": "stay22-allez"
+ },
+ "new-york-aman-new-york": {
+  "name": "Aman New York",
+  "expediaId": "68852388",
+  "regionId": "3000663073",
+  "matchedVia": "stay22-allez"
+ },
+ "barcelona-w-barcelona": {
+  "name": "W Barcelona",
+  "expediaId": "2578680",
+  "regionId": "6066985",
+  "matchedVia": "stay22-allez"
+ },
+ "barcelona-hotel-condes-de-barcelona": {
+  "name": "Hotel Condes de Barcelona",
+  "expediaId": "23913802",
+  "regionId": "6003479",
+  "matchedVia": "stay22-allez"
+ },
+ "barcelona-majestic-hotel-spa-barcelona": {
+  "name": "Majestic Hotel & Spa Barcelona",
+  "expediaId": "5002",
+  "regionId": "6003479",
+  "matchedVia": "stay22-allez"
+ },
+ "barcelona-mandarin-oriental-barcelona": {
+  "name": "Mandarin Oriental, Barcelona",
+  "expediaId": "3013270",
+  "regionId": "6003479",
+  "matchedVia": "stay22-allez"
+ },
+ "barcelona-hotel-arts-barcelona": {
+  "name": "Hotel Arts Barcelona",
+  "expediaId": "3780",
+  "regionId": "553248621533072641",
+  "matchedVia": "stay22-allez"
+ },
+ "barcelona-hotel-nh-collection-barcelona-gran-hotel": {
+  "name": "Hotel NH Collection Barcelona Gran Hotel Calderón",
+  "expediaId": "523278",
+  "regionId": "6236109",
+  "matchedVia": "stay22-allez"
+ },
+ "barcelona-olivia-balmes-hotel-trabajo": {
+  "name": "Olivia Balmes Hotel Trabajo",
+  "expediaId": "6242812",
+  "regionId": "553248621533072641",
+  "matchedVia": "stay22-allez"
+ },
+ "barcelona-hotel-1898": {
+  "name": "Hotel 1898",
+  "expediaId": "1281487",
+  "regionId": "6066981",
+  "matchedVia": "stay22-allez"
+ },
+ "dubai-sofitel-dubai-jumeirah-beach": {
+  "name": "Sofitel Dubai Jumeirah Beach",
+  "expediaId": "2557312",
+  "regionId": "6147415",
+  "matchedVia": "stay22-allez"
+ },
+ "dubai-five-palm-jumeirah-hotel": {
+  "name": "FIVE Palm Jumeirah Hotel",
+  "expediaId": "111449257",
+  "regionId": "189",
+  "matchedVia": "stay22-allez"
+ },
+ "dubai-jw-marriott-marquis-hotel-dubai": {
+  "name": "JW Marriott Marquis Hotel Dubai",
+  "expediaId": "102119813",
+  "regionId": "189",
+  "matchedVia": "stay22-allez"
+ },
+ "dubai-rixos-the-palm-hotel-suites-ultra-all-in": {
+  "name": "Rixos The Palm Hotel & Suites - Ultra All Inclusive",
+  "expediaId": "4722933",
+  "regionId": "189",
+  "matchedVia": "stay22-allez"
+ },
+ "dubai-radisson-blu-hotel-dubai-waterfront": {
+  "name": "Radisson Blu Hotel, Dubai Waterfront",
+  "expediaId": "18313422",
+  "regionId": "189",
+  "matchedVia": "stay22-allez"
+ },
+ "dubai-jumeirah-emirates-towers": {
+  "name": "Jumeirah Emirates Towers",
+  "expediaId": "486304",
+  "regionId": "189",
+  "matchedVia": "stay22-allez"
+ },
+ "dubai-four-seasons-resort-dubai-at-jumeirah-be": {
+  "name": "Four Seasons Resort Dubai at Jumeirah Beach",
+  "expediaId": "8697404",
+  "regionId": "6142667",
+  "matchedVia": "stay22-allez"
+ },
+ "dubai-rixos-premium-dubai-jbr": {
+  "name": "Rixos Premium Dubai JBR",
+  "expediaId": "18352604",
+  "regionId": "6147415",
+  "matchedVia": "stay22-allez"
+ },
+ "bangkok-banyan-tree-bangkok": {
+  "name": "Banyan Tree Bangkok",
+  "expediaId": "43964",
+  "regionId": "6319764",
+  "matchedVia": "stay22-allez"
+ },
+ "bangkok-kimpton-maa-lai-bangkok": {
+  "name": "Kimpton Maa-Lai Bangkok",
+  "expediaId": "42061207",
+  "regionId": "553248635837421847",
+  "matchedVia": "stay22-allez"
+ },
+ "bangkok-millennium-hilton-bangkok": {
+  "name": "Millennium Hilton Bangkok",
+  "expediaId": "1356194",
+  "regionId": "800132203674021888",
+  "matchedVia": "stay22-allez"
+ },
+ "bangkok-shangri-la-bangkok": {
+  "name": "Shangri-La Bangkok",
+  "expediaId": "13978",
+  "regionId": "553248635976381531",
+  "matchedVia": "stay22-allez"
+ },
+ "bangkok-siam-kempinski-hotel-bangkok": {
+  "name": "Siam Kempinski Hotel Bangkok",
+  "expediaId": "3135840",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "bangkok-mandarin-oriental-bangkok": {
+  "name": "Mandarin Oriental, Bangkok",
+  "expediaId": "13953",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "bangkok-sheraton-grande-sukhumvit-a-luxury-colle": {
+  "name": "Sheraton Grande Sukhumvit, a Luxury Collection Hotel, Bangkok",
+  "expediaId": "27614",
+  "regionId": "6049555",
+  "matchedVia": "stay22-allez"
+ },
+ "bangkok-the-peninsula-bangkok": {
+  "name": "The Peninsula Bangkok",
+  "expediaId": "81071",
+  "regionId": "800132203674021888",
+  "matchedVia": "stay22-allez"
+ },
+ "sydney-shangri-la-sydney": {
+  "name": "Shangri-La Sydney",
+  "expediaId": "11974",
+  "regionId": "553248634333001702",
+  "matchedVia": "stay22-allez"
+ },
+ "sydney-four-seasons-hotel-sydney": {
+  "name": "Four Seasons Hotel Sydney",
+  "expediaId": "2220",
+  "regionId": "911726521035878400",
+  "matchedVia": "stay22-allez"
+ },
+ "sydney-hilton-sydney": {
+  "name": "Hilton Sydney",
+  "expediaId": "20594078",
+  "regionId": "911726521035878400",
+  "matchedVia": "stay22-allez"
+ },
+ "sydney-sofitel-sydney-darling-harbour": {
+  "name": "Sofitel Sydney Darling Harbour",
+  "expediaId": "16464052",
+  "regionId": "6047418",
+  "matchedVia": "stay22-allez"
+ },
+ "sydney-intercontinental-sydney-by-ihg": {
+  "name": "InterContinental Sydney by IHG",
+  "expediaId": "9035",
+  "regionId": "553248634380764501",
+  "matchedVia": "stay22-allez"
+ },
+ "sydney-hyatt-regency-sydney": {
+  "name": "Hyatt Regency Sydney",
+  "expediaId": "15886",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "sydney-novotel-sydney-on-darling-harbour": {
+  "name": "Novotel Sydney on Darling Harbour",
+  "expediaId": "26579",
+  "regionId": "553248634374369261",
+  "matchedVia": "stay22-allez"
+ },
+ "sydney-sydney-harbour-marriott-hotel-at-circula": {
+  "name": "Sydney Harbour Marriott Hotel at Circular Quay",
+  "expediaId": "18811",
+  "regionId": "3000429483",
+  "matchedVia": "stay22-allez"
+ },
+ "reykjavik-hilton-reykjavik": {
+  "name": "Hilton Reykjavik",
+  "expediaId": "13477",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "reykjavik-canopy-by-hilton-reykjavik-city-centre": {
+  "name": "Canopy by Hilton Reykjavik City Centre",
+  "expediaId": "13379154",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "reykjavik-the-reykjavik-edition": {
+  "name": "The Reykjavik EDITION",
+  "expediaId": "102810436",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "reykjavik-the-retreat-at-blue-lagoon-iceland": {
+  "name": "The Retreat at Blue Lagoon Iceland",
+  "expediaId": "33987034",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "reykjavik-iceland-parliament-hotel-curio-collectio": {
+  "name": "Iceland Parliament Hotel, Curio Collection by Hilton",
+  "expediaId": "75030624",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "athens-hotel-grande-bretagne": {
+  "name": "Hotel Grande Bretagne",
+  "expediaId": "175929",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "athens-intercontinental-athenaeum-athens-by-ihg": {
+  "name": "InterContinental Athenaeum Athens by IHG",
+  "expediaId": "19591",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "athens-four-seasons-astir-palace-hotel-athens": {
+  "name": "Four Seasons Astir Palace Hotel Athens",
+  "expediaId": "16279225",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "athens-athens-marriott-hotel": {
+  "name": "Athens Marriott Hotel",
+  "expediaId": "28239",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "athens-grand-hyatt-athens": {
+  "name": "Grand Hyatt Athens",
+  "expediaId": "21031",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "athens-athens-capital-hotel-mgallery-collection": {
+  "name": "Athens Capital Hotel - MGallery Collection",
+  "expediaId": "45669118",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "athens-herodion-hotel": {
+  "name": "Herodion Hotel",
+  "expediaId": "441687",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "athens-king-george-a-luxury-collection-hotel-at": {
+  "name": "King George, a Luxury Collection Hotel, Athens",
+  "expediaId": "906503",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "amsterdam-anantara-grand-hotel-krasnapolsky-amster": {
+  "name": "Anantara Grand Hotel Krasnapolsky Amsterdam",
+  "expediaId": "25618",
+  "regionId": "6165517",
+  "matchedVia": "stay22-allez"
+ },
+ "amsterdam-doubletree-by-hilton-amsterdam-centraal-": {
+  "name": "DoubleTree by Hilton Amsterdam Centraal Station",
+  "expediaId": "3977985",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "amsterdam-hotel-jakarta": {
+  "name": "Hotel Jakarta",
+  "expediaId": "23319822",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "amsterdam-sofitel-legend-the-grand-amsterdam": {
+  "name": "Sofitel Legend The Grand Amsterdam",
+  "expediaId": "22998",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "amsterdam-pulitzer-amsterdam": {
+  "name": "Pulitzer Amsterdam",
+  "expediaId": "18813",
+  "regionId": "553248621532511146",
+  "matchedVia": "stay22-allez"
+ },
+ "amsterdam-the-hoxton-amsterdam": {
+  "name": "The Hoxton, Amsterdam",
+  "expediaId": "8482",
+  "regionId": "6205688",
+  "matchedVia": "stay22-allez"
+ },
+ "amsterdam-waldorf-astoria-amsterdam": {
+  "name": "Waldorf Astoria Amsterdam",
+  "expediaId": "7008795",
+  "regionId": "6205688",
+  "matchedVia": "stay22-allez"
+ },
+ "amsterdam-andaz-amsterdam-prinsengracht-by-hyatt": {
+  "name": "Andaz Amsterdam Prinsengracht, by Hyatt",
+  "expediaId": "5417281",
+  "regionId": "1005217231862480896",
+  "matchedVia": "stay22-allez"
+ },
+ "marrakech-movenpick-hotel-mansour-eddahbi": {
+  "name": "Movenpick Hotel Mansour Eddahbi",
+  "expediaId": "564721",
+  "regionId": "553248633981720891",
+  "matchedVia": "stay22-allez"
+ },
+ "marrakech-sofitel-marrakech-palais-imperial-spa": {
+  "name": "Sofitel Marrakech Palais Imperial & Spa",
+  "expediaId": "134525215",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "marrakech-la-mamounia": {
+  "name": "La Mamounia",
+  "expediaId": "94994676",
+  "regionId": "553248635975858533",
+  "matchedVia": "stay22-allez"
+ },
+ "marrakech-es-saadi-palace": {
+  "name": "Es Saadi palace",
+  "expediaId": "1846741",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "marrakech-royal-mansour-marrakech": {
+  "name": "Royal Mansour Marrakech",
+  "expediaId": "3411146",
+  "regionId": "674695876711583744",
+  "matchedVia": "stay22-allez"
+ },
+ "marrakech-four-seasons-resort-marrakech": {
+  "name": "Four Seasons Resort Marrakech",
+  "expediaId": "4270690",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "marrakech-fairmont-royal-palm-marrakesh": {
+  "name": "Fairmont Royal Palm Marrakesh",
+  "expediaId": "7553718",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "marrakech-riad-monceau-le": {
+  "name": "Riad Monceau (Le)",
+  "expediaId": "1748183",
+  "regionId": "553248635943693453",
+  "matchedVia": "stay22-allez"
+ },
+ "busan-ananti-at-busan-cove": {
+  "name": "Ananti at Busan Cove",
+  "expediaId": "18106658",
+  "regionId": "553248635976382141",
+  "matchedVia": "stay22-allez"
+ },
+ "busan-paradise-hotel-busan": {
+  "name": "Paradise Hotel Busan",
+  "expediaId": "793876",
+  "regionId": "553248635976382141",
+  "matchedVia": "stay22-allez"
+ },
+ "busan-the-westin-josun-busan": {
+  "name": "The Westin Josun Busan",
+  "expediaId": "16221",
+  "regionId": "94",
+  "matchedVia": "stay22-allez"
+ },
+ "busan-park-hyatt-busan": {
+  "name": "Park Hyatt Busan",
+  "expediaId": "5801054",
+  "regionId": "553248623000939991",
+  "matchedVia": "stay22-allez"
+ },
+ "busan-lotte-hotel-busan": {
+  "name": "LOTTE HOTEL BUSAN",
+  "expediaId": "199832",
+  "regionId": "553248635976382535",
+  "matchedVia": "stay22-allez"
+ },
+ "busan-ananti-at-busan-village": {
+  "name": "Ananti at Busan Village",
+  "expediaId": "99278757",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "busan-signiel-busan": {
+  "name": "SIGNIEL BUSAN",
+  "expediaId": "49243871",
+  "regionId": "943091057644593152",
+  "matchedVia": "stay22-allez"
+ },
+ "jeju-the-shilla-jeju": {
+  "name": "The Shilla Jeju",
+  "expediaId": "113971",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "jeju-haevichi-hotel-resort-jeju": {
+  "name": "Haevichi Hotel&Resort Jeju",
+  "expediaId": "16106900",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "jeju-lotte-hotel-jeju": {
+  "name": "LOTTE HOTEL JEJU",
+  "expediaId": "529884",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "jeju-jeju-shinhwa-world-marriott-resort": {
+  "name": "Jeju Shinhwa World Marriott Resort",
+  "expediaId": "21441036",
+  "regionId": "94",
+  "matchedVia": "stay22-allez"
+ },
+ "jeju-grand-hyatt-jeju": {
+  "name": "Grand Hyatt Jeju",
+  "expediaId": "58181007",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "jeju-jeju-booyoung-hotel-resort": {
+  "name": "Jeju Booyoung Hotel & Resort",
+  "expediaId": null
+ },
+ "jeju-sono-calm-jeju": {
+  "name": "Sono Calm Jeju",
+  "expediaId": "35570716",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "jeju-hidden-cliff-hotel-nature-jeju": {
+  "name": "Hidden Cliff Hotel & Nature Jeju",
+  "expediaId": "15252418",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "kyoto-sakura-cross-hotel-kyoto-kiyomizudera": {
+  "name": "Sakura Cross Hotel Kyoto Kiyomizudera",
+  "expediaId": "80195980",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "kyoto-the-ritz-carlton-kyoto": {
+  "name": "The Ritz-Carlton, Kyoto",
+  "expediaId": "7281376",
+  "regionId": "89",
+  "matchedVia": "stay22-allez"
+ },
+ "kyoto-the-blossom-kyoto": {
+  "name": "THE BLOSSOM KYOTO",
+  "expediaId": "76497805",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "kyoto-the-celestine-hotel-gion": {
+  "name": "The Celestine Hotel Gion",
+  "expediaId": "17857390",
+  "regionId": "553248635976381707",
+  "matchedVia": "stay22-allez"
+ },
+ "kyoto-four-seasons-hotel-kyoto": {
+  "name": "Four Seasons Hotel Kyoto",
+  "expediaId": "15408559",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "kyoto-roku-kyoto-lxr-hotels-resorts": {
+  "name": "ROKU KYOTO, LXR Hotels & Resorts",
+  "expediaId": "66541218",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "kyoto-mitsui-garden-hotel-kyoto-kawaramachi-jo": {
+  "name": "Mitsui Garden Hotel Kyoto Kawaramachi Jokyoji",
+  "expediaId": "54176990",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "kyoto-hotel-resol-trinity-kyoto": {
+  "name": "Hotel Resol Trinity Kyoto",
+  "expediaId": "23196304",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "osaka-conrad-osaka": {
+  "name": "Conrad Osaka",
+  "expediaId": null
+ },
+ "osaka-the-ritz-carlton-osaka": {
+  "name": "The Ritz-Carlton, Osaka",
+  "expediaId": "199119",
+  "regionId": "6050891",
+  "matchedVia": "stay22-allez"
+ },
+ "osaka-osaka-marriott-miyako-hotel": {
+  "name": "Osaka Marriott Miyako Hotel",
+  "expediaId": "6963659",
+  "regionId": "553248635976008161",
+  "matchedVia": "stay22-allez"
+ },
+ "osaka-hotel-new-otani-osaka": {
+  "name": "Hotel New Otani Osaka",
+  "expediaId": "178548",
+  "regionId": "6166261",
+  "matchedVia": "stay22-allez"
+ },
+ "osaka-cross-hotel-osaka": {
+  "name": "Cross Hotel Osaka",
+  "expediaId": null
+ },
+ "osaka-hilton-osaka": {
+  "name": "Hilton Osaka",
+  "expediaId": "1179",
+  "regionId": "6050891",
+  "matchedVia": "stay22-allez"
+ },
+ "osaka-liber-hotel-osaka": {
+  "name": "Liber Hotel Osaka",
+  "expediaId": "35057638",
+  "regionId": "6167000",
+  "matchedVia": "stay22-allez"
+ },
+ "osaka-intercontinental-osaka-by-ihg": {
+  "name": "InterContinental Osaka by IHG",
+  "expediaId": "5696173",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "beijing-new-world-beijing-hotel": {
+  "name": "New World Beijing Hotel",
+  "expediaId": "6507104",
+  "regionId": "6048792",
+  "matchedVia": "stay22-allez"
+ },
+ "beijing-kerry-hotel-beijing": {
+  "name": "Kerry Hotel Beijing",
+  "expediaId": "564732",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "beijing-hotel-jen-beijing-by-shangri-la": {
+  "name": "Hotel Jen Beijing by Shangri-La",
+  "expediaId": "16746461",
+  "regionId": "37",
+  "matchedVia": "stay22-allez"
+ },
+ "beijing-hilton-beijing-wangfujing": {
+  "name": "Hilton Beijing Wangfujing",
+  "expediaId": "2059166",
+  "regionId": "37",
+  "matchedVia": "stay22-allez"
+ },
+ "beijing-four-seasons-beijing": {
+  "name": "Four Seasons Beijing",
+  "expediaId": "5331166",
+  "regionId": "800116273930166272",
+  "matchedVia": "stay22-allez"
+ },
+ "beijing-park-plaza-beijing-wangfujing": {
+  "name": "Park Plaza Beijing Wangfujing",
+  "expediaId": "1397614",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "beijing-legendale-hotel-beijing": {
+  "name": "Legendale Hotel Beijing",
+  "expediaId": null
+ },
+ "beijing-nuo-hotel-beijing": {
+  "name": "NUO Hotel Beijing",
+  "expediaId": "1435323",
+  "regionId": "37",
+  "matchedVia": "stay22-allez"
+ },
+ "shanghai-shanghai-marriott-hotel-city-centre": {
+  "name": "Shanghai Marriott Hotel City Centre",
+  "expediaId": "4045318",
+  "regionId": "6321153",
+  "matchedVia": "stay22-allez"
+ },
+ "shanghai-fairmont-peace-hotel": {
+  "name": "Fairmont Peace Hotel",
+  "expediaId": "44282",
+  "regionId": "6061795",
+  "matchedVia": "stay22-allez"
+ },
+ "shanghai-pudong-shangri-la": {
+  "name": "Pudong Shangri-La",
+  "expediaId": "124595",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "shanghai-the-ritz-carlton-shanghai-pudong": {
+  "name": "The Ritz-Carlton Shanghai, Pudong",
+  "expediaId": "3094575",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "shanghai-the-portman-ritz-carlton-shanghai": {
+  "name": "The Portman Ritz-Carlton, Shanghai",
+  "expediaId": "533807",
+  "regionId": "6158928",
+  "matchedVia": "stay22-allez"
+ },
+ "shanghai-waldorf-astoria-shanghai-on-the-bund": {
+  "name": "Waldorf Astoria Shanghai on the Bund",
+  "expediaId": "3767339",
+  "regionId": "553248621532761517",
+  "matchedVia": "stay22-allez"
+ },
+ "shanghai-jing-an-shangri-la-west-shanghai": {
+  "name": "Jing An Shangri-La, West Shanghai",
+  "expediaId": "6253991",
+  "regionId": "553248621532761517",
+  "matchedVia": "stay22-allez"
+ },
+ "shanghai-conrad-shanghai": {
+  "name": "Conrad Shanghai",
+  "expediaId": "1509301",
+  "regionId": "6061795",
+  "matchedVia": "stay22-allez"
+ },
+ "hanoi-intercontinental-hanoi-westlake-by-ihg": {
+  "name": "InterContinental Hanoi Westlake by IHG",
+  "expediaId": "1848828",
+  "regionId": "553248635976386628",
+  "matchedVia": "stay22-allez"
+ },
+ "hanoi-meli-hanoi": {
+  "name": "Meliá Hanoi",
+  "expediaId": "201227",
+  "regionId": "3000747660",
+  "matchedVia": "stay22-allez"
+ },
+ "hanoi-sofitel-legend-metropole-hanoi": {
+  "name": "Sofitel Legend Metropole Hanoi",
+  "expediaId": "49234",
+  "regionId": "553248635935224687",
+  "matchedVia": "stay22-allez"
+ },
+ "hanoi-lotte-hotel-hanoi": {
+  "name": "Lotte Hotel Hanoi",
+  "expediaId": "8829295",
+  "regionId": "3000752201",
+  "matchedVia": "stay22-allez"
+ },
+ "hanoi-meritel-hanoi": {
+  "name": "Meritel Hanoi",
+  "expediaId": "83122145",
+  "regionId": "553248635974587449",
+  "matchedVia": "stay22-allez"
+ },
+ "hanoi-the-oriental-jade-hotel": {
+  "name": "The Oriental Jade Hotel",
+  "expediaId": "36117374",
+  "regionId": "553248635974587449",
+  "matchedVia": "stay22-allez"
+ },
+ "hanoi-peridot-grand-luxury-boutique-hotel": {
+  "name": "Peridot Grand Luxury Boutique Hotel",
+  "expediaId": "45982222",
+  "regionId": "3000002397",
+  "matchedVia": "stay22-allez"
+ },
+ "hanoi-le-jardin-hotel-haute-couture": {
+  "name": "Le Jardin Hotel Haute Couture",
+  "expediaId": "3981731",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "ho-chi-minh-city-hotel-nikko-saigon": {
+  "name": "Hotel Nikko Saigon",
+  "expediaId": "108811864",
+  "regionId": "553248621562620136",
+  "matchedVia": "stay22-allez"
+ },
+ "ho-chi-minh-city-new-world-saigon-hotel": {
+  "name": "New World Saigon Hotel",
+  "expediaId": "18170",
+  "regionId": "6252421",
+  "matchedVia": "stay22-allez"
+ },
+ "ho-chi-minh-city-sheraton-saigon-grand-opera-hotel": {
+  "name": "Sheraton Saigon Grand Opera Hotel",
+  "expediaId": "910861",
+  "regionId": "6054379",
+  "matchedVia": "stay22-allez"
+ },
+ "ho-chi-minh-city-rex-hotel": {
+  "name": "Rex Hotel",
+  "expediaId": "481670",
+  "regionId": "553248635974717238",
+  "matchedVia": "stay22-allez"
+ },
+ "ho-chi-minh-city-pullman-saigon-centre": {
+  "name": "Pullman Saigon Centre",
+  "expediaId": "6386645",
+  "regionId": "553248621526917319",
+  "matchedVia": "stay22-allez"
+ },
+ "ho-chi-minh-city-jw-marriott-hotel-suites-saigon": {
+  "name": "JW Marriott Hotel & Suites Saigon",
+  "expediaId": "2928290",
+  "regionId": "3000002364",
+  "matchedVia": "stay22-allez"
+ },
+ "ho-chi-minh-city-h-tel-des-arts-saigon-mgallery-collectio": {
+  "name": "Hôtel des Arts Saigon - MGallery Collection",
+  "expediaId": "11463205",
+  "regionId": "553248621562620136",
+  "matchedVia": "stay22-allez"
+ },
+ "ho-chi-minh-city-le-m-ridien-saigon": {
+  "name": "Le Méridien Saigon",
+  "expediaId": "10470130",
+  "regionId": "6256587",
+  "matchedVia": "stay22-allez"
+ },
+ "hoi-an-la-siesta-hoi-an-resort-spa": {
+  "name": "La Siesta Hoi An Resort & Spa",
+  "expediaId": "18279351",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "hoi-an-legacy-hoi-an-resort": {
+  "name": "Legacy Hoi An Resort",
+  "expediaId": "6559422",
+  "regionId": "6359501",
+  "matchedVia": "stay22-allez"
+ },
+ "hoi-an-grand-sunrise-palace-hotel": {
+  "name": "Grand Sunrise Palace Hotel",
+  "expediaId": "92910648",
+  "regionId": "553248633981712604",
+  "matchedVia": "stay22-allez"
+ },
+ "hoi-an-hotel-royal-hoi-an-the-legacy-by-the-riv": {
+  "name": "Hotel Royal Hoi An. The Legacy By The River",
+  "expediaId": "91739859",
+  "regionId": "6190016",
+  "matchedVia": "stay22-allez"
+ },
+ "hoi-an-hoi-an-coco-river-resort-spa": {
+  "name": "Hoi An Coco River Resort & Spa",
+  "expediaId": "3770177",
+  "regionId": "553248621526918422",
+  "matchedVia": "stay22-allez"
+ },
+ "hoi-an-anio-boutique-hotel-hoian": {
+  "name": "Anio Boutique Hotel Hoian",
+  "expediaId": "38609422",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "hoi-an-allegro-hoi-an": {
+  "name": "Allegro Hoi An",
+  "expediaId": "21733592",
+  "regionId": "553248621526918424",
+  "matchedVia": "stay22-allez"
+ },
+ "hoi-an-hoi-an-memories-resort-spa": {
+  "name": "Hoi An Memories Resort & Spa",
+  "expediaId": "61628259",
+  "regionId": "553248621563234840",
+  "matchedVia": "stay22-allez"
+ },
+ "taipei-regent-taipei": {
+  "name": "Regent Taipei",
+  "expediaId": "25187",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "taipei-the-grand-hotel": {
+  "name": "The Grand Hotel",
+  "expediaId": "47194",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "taipei-mandarin-oriental-taipei": {
+  "name": "Mandarin Oriental, Taipei",
+  "expediaId": "7757502",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "taipei-grand-hyatt-taipei": {
+  "name": "Grand Hyatt Taipei",
+  "expediaId": "21035",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "taipei-the-howard-plaza-hotel-taipei": {
+  "name": "The Howard Plaza Hotel Taipei",
+  "expediaId": "13054",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "taipei-taipei-marriott-hotel": {
+  "name": "Taipei Marriott Hotel",
+  "expediaId": "10911958",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "taipei-sheraton-grand-taipei-hotel": {
+  "name": "Sheraton Grand Taipei Hotel",
+  "expediaId": "26290",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "taipei-grand-mayfull-hotel-taipei": {
+  "name": "Grand Mayfull Hotel Taipei",
+  "expediaId": "14995467",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "hong-kong-the-peninsula-hong-kong": {
+  "name": "The Peninsula Hong Kong",
+  "expediaId": "7056",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "hong-kong-mandarin-oriental-hong-kong": {
+  "name": "Mandarin Oriental, Hong Kong",
+  "expediaId": "1245380",
+  "regionId": "800112124563939328",
+  "matchedVia": "stay22-allez"
+ },
+ "hong-kong-four-seasons-hotel-hong-kong": {
+  "name": "Four Seasons Hotel Hong Kong",
+  "expediaId": "1418778",
+  "regionId": "6124663",
+  "matchedVia": "stay22-allez"
+ },
+ "hong-kong-the-ritz-carlton-hong-kong": {
+  "name": "The Ritz-Carlton, Hong Kong",
+  "expediaId": "4011564",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "chiang-mai-shangri-la-chiang-mai-hotel": {
+  "name": "Shangri-La Chiang Mai Hotel",
+  "expediaId": "1803009",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "chiang-mai-chiang-mai-marriott-hotel": {
+  "name": "Chiang Mai Marriott Hotel",
+  "expediaId": "2019747",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "chiang-mai-u-chiang-mai-hotel": {
+  "name": "U Chiang Mai Hotel",
+  "expediaId": "2007780",
+  "regionId": "6216319",
+  "matchedVia": "stay22-allez"
+ },
+ "chiang-mai-anantara-chiang-mai-resort": {
+  "name": "Anantara Chiang Mai Resort",
+  "expediaId": "1159643",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "chiang-mai-na-nirand-romantic-boutique-resort": {
+  "name": "Na Nirand Romantic Boutique Resort",
+  "expediaId": "16399260",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "chiang-mai-cross-chiang-mai-riverside": {
+  "name": "Cross Chiang Mai Riverside",
+  "expediaId": "18073520",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "chiang-mai-the-inside-house": {
+  "name": "The Inside House",
+  "expediaId": "21901751",
+  "regionId": "6216319",
+  "matchedVia": "stay22-allez"
+ },
+ "chiang-mai-amanor-hotel-chiang-mai": {
+  "name": "AMANOR Hotel Chiang Mai",
+  "expediaId": "1584392",
+  "regionId": "3000752178",
+  "matchedVia": "stay22-allez"
+ },
+ "phuket-phuket-marriott-resort-spa-merlin-beach": {
+  "name": "Phuket Marriott Resort & Spa, Merlin Beach",
+  "expediaId": "1594141",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "phuket-banyan-tree-phuket": {
+  "name": "Banyan Tree Phuket",
+  "expediaId": "22639",
+  "regionId": "500795",
+  "matchedVia": "stay22-allez"
+ },
+ "phuket-jw-marriott-phuket-resort-spa": {
+  "name": "JW Marriott Phuket Resort & Spa",
+  "expediaId": "789361",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "phuket-anantara-mai-khao-phuket-villas": {
+  "name": "Anantara Mai Khao Phuket Villas",
+  "expediaId": "2281334",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "phuket-sunsuri-phuket": {
+  "name": "SUNSURI PHUKET",
+  "expediaId": "5155649",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "phuket-anantara-layan-phuket-resort": {
+  "name": "Anantara Layan Phuket Resort",
+  "expediaId": "6758147",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "phuket-the-naka-island-a-luxury-collection-reso": {
+  "name": "The Naka Island, a Luxury Collection Resort & Spa, Phuket",
+  "expediaId": "2113096",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "singapore-marina-bay-sands-singapore": {
+  "name": "Marina Bay Sands Singapore",
+  "expediaId": "3231105",
+  "regionId": "6178669",
+  "matchedVia": "stay22-allez"
+ },
+ "singapore-shangri-la-singapore": {
+  "name": "Shangri-La Singapore",
+  "expediaId": "22322",
+  "regionId": "553248635932476228",
+  "matchedVia": "stay22-allez"
+ },
+ "singapore-the-fullerton-hotel-singapore": {
+  "name": "The Fullerton Hotel Singapore",
+  "expediaId": "892940",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "singapore-pan-pacific-singapore": {
+  "name": "Pan Pacific Singapore",
+  "expediaId": "2135090",
+  "regionId": "950929828149112832",
+  "matchedVia": "stay22-allez"
+ },
+ "singapore-swiss-tel-the-stamford-singapore": {
+  "name": "Swissôtel The Stamford Singapore",
+  "expediaId": "311",
+  "regionId": "553248621532743267",
+  "matchedVia": "stay22-allez"
+ },
+ "singapore-mandarin-oriental-singapore": {
+  "name": "Mandarin Oriental, Singapore",
+  "expediaId": "328784",
+  "regionId": "950929828149112832",
+  "matchedVia": "stay22-allez"
+ },
+ "singapore-raffles-singapore": {
+  "name": "Raffles Singapore",
+  "expediaId": "20409",
+  "regionId": "553248635932476228",
+  "matchedVia": "stay22-allez"
+ },
+ "singapore-the-ritz-carlton-millenia-singapore": {
+  "name": "The Ritz-Carlton, Millenia Singapore",
+  "expediaId": "28540",
+  "regionId": "950929828149112832",
+  "matchedVia": "stay22-allez"
+ },
+ "bora-bora-le-bora-bora-by-pearl-resorts": {
+  "name": "Le Bora Bora by Pearl Resorts",
+  "expediaId": "558749",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "bora-bora-the-st-regis-bora-bora-resort": {
+  "name": "The St. Regis Bora Bora Resort",
+  "expediaId": null
+ },
+ "bora-bora-intercontinental-le-moana-bora-bora-reso": {
+  "name": "InterContinental Le Moana Bora Bora Resort",
+  "expediaId": null
+ },
+ "bora-bora-intercontinental-bora-bora-resort-thalas": {
+  "name": "InterContinental Bora Bora Resort Thalasso Spa",
+  "expediaId": null
+ },
+ "bora-bora-conrad-bora-bora-nui": {
+  "name": "Conrad Bora Bora Nui",
+  "expediaId": "96835064",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "bora-bora-four-seasons-resort-bora-bora": {
+  "name": "Four Seasons Resort Bora Bora",
+  "expediaId": null
+ },
+ "bora-bora-the-westin-bora-bora-resort-spa": {
+  "name": "The Westin Bora Bora Resort & Spa",
+  "expediaId": "450698",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "tahiti-intercontinental-tahiti-resort-spa": {
+  "name": "InterContinental Tahiti Resort & Spa",
+  "expediaId": "20394",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "moorea-sofitel-kia-ora-moorea-beach-resort": {
+  "name": "Sofitel Kia Ora Moorea Beach Resort",
+  "expediaId": "554750",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "moorea-hotel-manava-beach-resort-spa-moorea": {
+  "name": "Hotel Manava Beach Resort & Spa Moorea",
+  "expediaId": "867190",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "moorea-hilton-moorea-lagoon-resort-spa": {
+  "name": "Hilton Moorea Lagoon Resort & Spa",
+  "expediaId": "27317632",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "moorea-linareva-moorea-beach-resort": {
+  "name": "Linareva Moorea Beach Resort",
+  "expediaId": null
+ },
+ "moorea-cook-s-bay-hotel-suites-moorea": {
+  "name": "Cook's Bay Hotel & Suites, Moorea",
+  "expediaId": "88933404",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "moorea-moorea-island-beach": {
+  "name": "Moorea Island Beach",
+  "expediaId": "41997117",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "moorea-niu-beach-hotel-moorea": {
+  "name": "Niu Beach Hotel Moorea",
+  "expediaId": null
+ },
+ "moorea-fenua-mata-i-oa": {
+  "name": "Fenua Mata'i'oa",
+  "expediaId": "18798068",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "fiji-shangri-la-yanuca-island-fiji": {
+  "name": "Shangri-La Yanuca Island, Fiji",
+  "expediaId": "2611",
+  "regionId": "603277",
+  "matchedVia": "stay22-allez"
+ },
+ "fiji-sofitel-fiji-resort-and-spa": {
+  "name": "Sofitel Fiji Resort and Spa",
+  "expediaId": "1486309",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "fiji-fiji-marriott-resort-momi-bay": {
+  "name": "Fiji Marriott Resort Momi Bay",
+  "expediaId": "1453662",
+  "regionId": "553248635975094786",
+  "matchedVia": "stay22-allez"
+ },
+ "fiji-outrigger-fiji-beach-resort": {
+  "name": "OUTRIGGER Fiji Beach Resort",
+  "expediaId": "564500",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "fiji-hilton-fiji-beach-resort-and-spa": {
+  "name": "Hilton Fiji Beach Resort and Spa",
+  "expediaId": "1453687",
+  "regionId": "6049203",
+  "matchedVia": "stay22-allez"
+ },
+ "fiji-tokoriki-island-resort-tokoriki-island-f": {
+  "name": "Tokoriki Island Resort, Tokoriki Island, Fiji",
+  "expediaId": "1859172",
+  "regionId": "2515",
+  "matchedVia": "stay22-allez"
+ },
+ "fiji-sheraton-denarau-villas": {
+  "name": "Sheraton Denarau Villas",
+  "expediaId": "601409",
+  "regionId": "6049203",
+  "matchedVia": "stay22-allez"
+ },
+ "fiji-six-senses-fiji": {
+  "name": "Six Senses Fiji",
+  "expediaId": "22944240",
+  "regionId": "6069975",
+  "matchedVia": "stay22-allez"
+ },
+ "rarotonga-pacific-resort-rarotonga": {
+  "name": "Pacific Resort Rarotonga",
+  "expediaId": "1075436",
+  "regionId": "6055267",
+  "matchedVia": "stay22-allez"
+ },
+ "rarotonga-muri-beach-club-hotel-rarotonga": {
+  "name": "Muri Beach Club Hotel Rarotonga",
+  "expediaId": "2729579",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "samoa-saletoga-sands-resort-spa": {
+  "name": "Saletoga Sands Resort & Spa",
+  "expediaId": "6389416",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "samoa-taumeasina-island-resort": {
+  "name": "Taumeasina Island Resort",
+  "expediaId": "13435837",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "samoa-le-lagoto-resort-spa": {
+  "name": "Le Lagoto Resort & Spa",
+  "expediaId": "8191507",
+  "regionId": "6139212",
+  "matchedVia": "stay22-allez"
+ },
+ "samoa-sinalei-reef-resort-spa": {
+  "name": "Sinalei Reef Resort & Spa",
+  "expediaId": "2857198",
+  "regionId": "6084354",
+  "matchedVia": "stay22-allez"
+ },
+ "curated-waikiki-sheraton-waikiki-beach-resort": {
+  "name": "Sheraton Waikiki Beach Resort",
+  "expediaId": "7385",
+  "regionId": "6001233",
+  "matchedVia": "stay22-allez"
+ },
+ "curated-waikiki-hyatt-regency-waikiki-beach-resort-spa": {
+  "name": "Hyatt Regency Waikiki Beach Resort & Spa",
+  "expediaId": "19988",
+  "regionId": "6001233",
+  "matchedVia": "stay22-allez"
+ },
+ "curated-waikiki--alohilani-resort-waikiki-beach": {
+  "name": "'Alohilani Resort Waikiki Beach",
+  "expediaId": "21781",
+  "regionId": "6001233",
+  "matchedVia": "stay22-allez"
+ },
+ "curated-waikiki-prince-waikiki": {
+  "name": "Prince Waikiki",
+  "expediaId": "287",
+  "regionId": "6001233",
+  "matchedVia": "stay22-allez"
+ },
+ "curated-waikiki-waikiki-beach-marriott-resort-spa": {
+  "name": "Waikiki Beach Marriott Resort & Spa",
+  "expediaId": "5306",
+  "regionId": "6001233",
+  "matchedVia": "stay22-allez"
+ },
+ "curated-waikiki-twin-fin-waikiki": {
+  "name": "Twin Fin Waikiki",
+  "expediaId": "34498",
+  "regionId": "6001233",
+  "matchedVia": "stay22-allez"
+ },
+ "curated-waikiki-hilton-waikiki-beach": {
+  "name": "Hilton Waikiki Beach",
+  "expediaId": "25227",
+  "regionId": "6001233",
+  "matchedVia": "stay22-allez"
+ },
+ "curated-waikiki-waikiki-beachcomber-by-outrigger": {
+  "name": "Waikiki Beachcomber by Outrigger",
+  "expediaId": "21123568",
+  "regionId": "6001233",
+  "matchedVia": "stay22-allez"
+ },
+ "curated-waikiki-ilikai-hotel-luxury-suites": {
+  "name": "Ilikai Hotel & Luxury Suites",
+  "expediaId": "45034717",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "curated-north-shore-courtyard-by-marriott-oahu-north-shore": {
+  "name": "Courtyard by Marriott Oahu North Shore",
+  "expediaId": "9727677",
+  "regionId": null,
+  "matchedVia": "stay22-allez"
+ },
+ "curated-north-shore-ke-iki-beach-bungalows": {
+  "name": "Ke Iki Beach Bungalows",
+  "expediaId": null
+ },
+ "curated-ko-olina-beach-villas-at-ko-olina": {
+  "name": "Beach Villas at Ko Olina",
+  "expediaId": "113218555",
+  "regionId": "553248635976197740",
+  "matchedVia": "stay22-allez"
+ }
+}

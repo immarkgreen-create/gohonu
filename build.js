@@ -42,6 +42,26 @@ const OUT = path.join(ROOT, "public");
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "tours.json"), "utf8"));
 const SITE = DATA.site;
 const TOURS = DATA.tours;
+// Planner client script gets the same content-hash cache busting as the CSS.
+const PLANNER_JS_VER = crypto
+  .createHash("md5")
+  .update(fs.readFileSync(path.join(__dirname, "assets", "js", "planner.js")))
+  .digest("hex")
+  .slice(0, 8);
+// Destination template config — drives the trip planner, guide pages and alerts.
+const DEST_CONFIG = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "destinations-config.json"), "utf8"));
+// Situation-guide content (data/guides/*.json), tolerant if a file is missing.
+const GUIDES = (() => {
+  const merged = {};
+  for (const f of ["hawaii.json", "world.json"]) {
+    try {
+      Object.assign(merged, JSON.parse(fs.readFileSync(path.join(ROOT, "data", "guides", f), "utf8")));
+    } catch {
+      /* file not generated yet */
+    }
+  }
+  return merged;
+})();
 
 /* ---------- helpers ---------- */
 const esc = (s = "") =>
@@ -262,6 +282,7 @@ PLACES.forEach((p) => {
 const SEARCH_INDEX = PLACES.map((p) => ({ n: p.name, s: p.slug, t: p.toursUrl }));
 // Product tabs (Booking-style) shown in the header + search hero.
 const PRODUCTS = [
+  { k: "plan", label: "Plan my trip", icon: "🪄", href: "/plan/" },
   { k: "stays", label: "Stays", icon: "🏨", href: "/stays/" },
   { k: "packages", label: "Packages", icon: "🧳", href: "/packages/" },
   { k: "flights", label: "Flights", icon: "✈️", href: "/flights/" },
@@ -378,8 +399,8 @@ function nav() {
 // set client-side by matching location.pathname against each tab's data-match regex.
 function tabBar() {
   const tabs = [
+    { href: "/plan/", label: "Plan", icon: "🪄", match: "^/plan" },
     { href: "/stays/", label: "Stays", icon: "🏨", match: "^/stays" },
-    { href: "/packages/", label: "Packages", icon: "🧳", match: "^/packages" },
     { href: "/attractions/", label: "Attractions", icon: "🎟️", match: "^/(attractions|islands|tours|beyond|polynesia)" },
     ...(FLIGHTS ? [{ href: "/flights/", label: "Flights", icon: "✈️", match: "^/flights" }] : []),
     { href: "/cars/", label: "Cars", icon: "🚗", match: "^/cars" },
@@ -462,9 +483,10 @@ function fhCard(t) {
     ? `<div class="card-meta"><span class="rating">${GOOGLE_G}${stars(t.rating)} <b>${Number(t.rating).toFixed(1)}</b></span></div>
        <p class="card-op">Operator rating${t.reviews ? ` · ${Number(t.reviews).toLocaleString()} Google reviews` : ""}</p>`
     : "";
+  const pick = CURATED_FH_IDS.has(String(t.itemId)) ? `<span class="card-flag card-flag--pick">🌺 Local pick</span>` : "";
   return `<a class="card" href="/tours/${t.slug}/" data-cat="${esc(t.category)}" data-tier="${t._tier}">
   <div class="card-img island-${slugifyIsland(t.island)}">${photo(t.image, t.name)}
-    <span class="card-island">${esc(t.island)}</span>${avail}
+    <span class="card-island">${esc(t.island)}</span>${pick || avail}
   </div>
   <div class="card-body">
     <span class="card-eyebrow">${esc(t.category)}</span>
@@ -608,6 +630,7 @@ const TRUST = ["🌺 Hand-picked by Hawaii locals", "✅ Free cancellation on mo
 const trustStrip = () => `<div class="trust-strip">${TRUST.map((t) => `<span class="trust-item">${t}</span>`).join("")}</div>`;
 function promoTiles() {
   const promos = [
+    { icon: "🪄", title: "Plan my trip", sub: "Free AI day-by-day itinerary", href: "/plan/" },
     { icon: "🧳", title: "Flight + Hotel deals", sub: "Bundle & save", href: "/packages/" },
     { icon: "🏨", title: "Where to stay", sub: "Best areas on every island", href: "/stays/" },
     { icon: "🎟️", title: "Top-rated tours", sub: "Snorkel, luau, volcano & more", href: "/attractions/" },
@@ -637,6 +660,7 @@ function homePage() {
     <h1 class="bhero-h1">Your whole Hawaii trip, in one place</h1>
     <p class="bhero-sub">Hand-picked tours, hotels, flights &amp; cars across the islands — booked with trusted local partners.</p>
     <div class="bsearch-wrap">${homeSearch()}</div>
+    <a class="hero-plan-cta" href="/plan/">🪄 Or let our free AI planner build your day-by-day itinerary →</a>
   </div>
 </section>
 <div class="wrap">${trustStrip()}</div>
@@ -676,10 +700,13 @@ function islandPage(island) {
     <p class="hero-sub">${tours.length} ${esc(island)} experiences, all bookable now.</p>
   </div>
 </section>
+${plannerCTA(slugifyIsland(island), island)}
 <section class="wrap" style="margin-top:16px"><a class="todo-cta todo-cta--alt" href="/stays/${slugifyIsland(island)}/"><span class="todo-ic">🏨</span><span class="todo-txt"><b>Where to stay in ${esc(island)}</b><small>Hand-picked hotels & live prices</small></span><span class="todo-arrow">→</span></a></section>
+${guidesStrip(slugifyIsland(island), island)}
 ${USE_FH ? filterBar(tours) : ""}
 <section class="wrap section">${gridFor(tours)}</section>
-${USE_FH ? filterScript() : ""}`;
+${USE_FH ? filterScript() : ""}
+${alertsBox(slugifyIsland(island), island)}`;
   return layout({
     title: `${island} Tours & Activities — ${SITE.name}`,
     description: `Book the best ${island} tours and activities. ${tours.length} experiences with free cancellation on most.`,
@@ -819,11 +846,14 @@ function destinationPage(dest, base) {
     <p class="hero-sub">Top-rated things to do in ${esc(dest.name)}${hasStay ? ", plus where to stay" : ""}.</p>
   </div>
 </section>
+${DESTS[dest.slug] ? plannerCTA(dest.slug, dest.name) : ""}
 ${hasStay ? `<section class="wrap" style="margin-top:16px"><a class="todo-cta todo-cta--alt" href="/stays/${dest.slug}/"><span class="todo-ic">🏨</span><span class="todo-txt"><b>Where to stay in ${esc(dest.name)}</b><small>Compare hotels & resorts — live prices</small></span><span class="todo-arrow">→</span></a></section>` : ""}
+${DESTS[dest.slug] ? guidesStrip(dest.slug, dest.name) : ""}
 <section class="wrap section">
   <div class="section-head"><div><span class="kicker">Things to do</span><h2>Top tours & activities in ${esc(dest.name)}</h2></div></div>
   ${extGrid(dest.tours)}
-</section>`;
+</section>
+${DESTS[dest.slug] ? worldAreaGuide(dest.slug) + alertsBox(dest.slug, dest.name) : ""}`;
   return layout({
     title: `${dest.name} — Tours${hasStay ? " & Hotels" : ""} | ${SITE.name}`,
     description: `The top-rated tours${hasStay ? " and hotels" : ""} in ${dest.name}, ranked by traveler reviews.`,
@@ -1106,7 +1136,7 @@ ${searchHero("stays", {
     crumbs: `<nav class="crumbs crumbs--light"><a href="/">Home</a> / <a href="/stays/">Stays</a> / <span>${esc(p.name)}</span></nav>`,
   })}
 ${todo ? `<section class="wrap" style="margin-top:18px">${todo}</section>` : ""}
-${p.kind === "island" ? areaGuide(p.slug, p.name) : ""}
+${p.kind === "island" ? areaGuide(p.slug, p.name) : worldAreaGuide(p.slug)}
 ${curated}${discovered}
 ${isOahu || discoveredList.length ? `<div class="wrap">${resortNote}</div>` : ""}
 <section class="band"><div class="wrap section">
@@ -1244,24 +1274,44 @@ const expediaTrack = (url) => {
   const sep = url.includes("?") ? "&" : "?";
   return `${url}${sep}affcid=${SITE.expediaAffcid}&afflid=${SITE.expediaAfflid}`;
 };
-// Stay22 "Allez" deep link — resolves to the exact hotel on the best OTA and earns
-// commission via our aid. Used for discovered hotels (we have name + address + coords).
+// Stay22 "Allez" deep link — resolves to THIS exact hotel's page on Expedia
+// (forced-Expedia endpoint, not "best OTA") and earns commission via our aid.
+// Fallback for hotels fetch/expedia-ids.js couldn't pre-resolve to an Expedia ID.
 const stay22Hotel = (h) => {
   const p = [`aid=${encodeURIComponent(SITE.stay22Aid)}`];
   if (h.name) p.push(`hotelname=${encodeURIComponent(h.name)}`);
   if (h.address) p.push(`address=${encodeURIComponent(h.address)}`);
   if (h.lat != null && h.lng != null) p.push(`lat=${h.lat}`, `lng=${h.lng}`);
   p.push("campaign=gohonu_stays");
-  return `https://www.stay22.com/allez/roam?${p.join("&")}`;
+  return `https://www.stay22.com/allez/expedia?${p.join("&")}`;
 };
-// Curated hotels with a known Expedia page -> direct Expedia (tracked). Discovered hotels
-// (coords/address) -> Stay22 Allez, dropping the client straight onto that exact hotel.
-const hotelLink = (h) =>
-  h.expediaUrl
-    ? expediaTrack(h.expediaUrl)
-    : h.lat != null && h.lng != null
-    ? stay22Hotel(h)
-    : expediaTrack(`https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(h.expediaDest || h.name)}`);
+// Exact Expedia property IDs resolved by fetch/expedia-ids.js (keyed by hotel slug,
+// with a normalized-name fallback for curated entries).
+const EXPEDIA_IDS = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, "data", "expedia-hotels.json"), "utf8"));
+  } catch {
+    return {};
+  }
+})();
+const normName = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const EXPEDIA_BY_NAME = {};
+for (const v of Object.values(EXPEDIA_IDS)) if (v.expediaId) EXPEDIA_BY_NAME[normName(v.name)] = v;
+const expediaIdFor = (h) => {
+  const hit = (h.slug && EXPEDIA_IDS[h.slug]) || EXPEDIA_BY_NAME[normName(h.name)];
+  return hit && hit.expediaId ? hit : null;
+};
+// Link priority: curated exact Expedia URL -> resolved Expedia property page
+// (h<id>.Hotel-Information, our affcid/afflid) -> Stay22 Allez exact-hotel
+// resolver -> Expedia search (last resort). Never a generic page when we can
+// land on the specific hotel.
+const hotelLink = (h) => {
+  if (h.expediaUrl) return expediaTrack(h.expediaUrl);
+  const ex = expediaIdFor(h);
+  if (ex) return expediaTrack(`https://www.expedia.com/h${ex.expediaId}.Hotel-Information`);
+  if (h.lat != null && h.lng != null) return stay22Hotel(h);
+  return expediaTrack(`https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(h.expediaDest || h.name)}`);
+};
 
 function hotelCard(h) {
   const rating = h.rating
@@ -1368,6 +1418,268 @@ ${searchHero("transfers", {
     title: `Airport Transfers Worldwide | ${SITE.name}`,
     description: "Pre-book airport transfers worldwide — private and shared rides from the airport to your hotel, free cancellation on most.",
     canonical: SITE.domain + "/transfers/",
+    body,
+  });
+}
+
+/* ---------- Trip planner, situation guides, alerts & dashboard ---------- */
+// Island name -> destination-config slug ("Big Island" -> "big-island").
+const DESTS = DEST_CONFIG.destinations;
+const SITUATIONS = DEST_CONFIG.situationTypes;
+// Curated tours.json itemIds -> "Local pick" badge on live FareHarbor cards.
+const CURATED_FH_IDS = new Set(
+  TOURS.filter((t) => t.booking?.provider === "fareharbor").map((t) => String(t.booking.itemId))
+);
+
+// Prominent planner CTA used on the home hero, island and destination pages.
+const plannerCTA = (slug, name) =>
+  `<section class="wrap" style="margin-top:16px"><a class="todo-cta todo-cta--plan" href="/plan/?dest=${slug}"><span class="todo-ic">🪄</span><span class="todo-txt"><b>Plan my ${esc(name)} trip</b><small>Free AI itinerary, built from our hand-picked partners — day by day, no zigzagging</small></span><span class="todo-arrow">→</span></a></section>`;
+
+// Deal/reservation alert signup box (posts to /api/subscribe).
+function alertsBox(slug, name) {
+  const dest = DESTS[slug];
+  const hasSpots = !!dest?.reservationSpots?.some((s) => s.opensDaysAhead);
+  return `<section class="wrap section"><div class="alerts-box">
+  <div><h3>🔔 ${hasSpots ? `Don't miss the reservations that sell out` : `Get ${esc(name)} deal alerts`}</h3>
+  <p class="muted">${hasSpots ? `Spots like ${esc(dest.reservationSpots[0].name)} open on a timer and vanish in minutes. Tell us your dates and we'll email you the moment booking opens.` : `We'll email you when we spot a deal worth booking. No spam, unsubscribe anytime.`}</p></div>
+  <form class="alerts-form" data-dest="${slug}" data-type="${hasSpots ? "alert-reservation" : "alert-deals"}">
+    <input type="email" required placeholder="you@email.com" aria-label="Email">
+    ${hasSpots ? `<input type="date" required aria-label="Trip start date" title="Trip start date">` : ""}
+    <button type="submit">Set alert</button>
+  </form>
+  <div class="alerts-done" hidden>✅ You're on the list.</div>
+</div></section>
+<script>(function(){var f=document.querySelector('.alerts-form[data-dest="${slug}"]');if(!f||f.__gh)return;f.__gh=1;
+f.addEventListener('submit',function(e){e.preventDefault();var em=f.querySelector('input[type=email]').value;var dt=f.querySelector('input[type=date]');
+fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,type:f.getAttribute('data-type'),destination:'${slug}',startDate:dt?dt.value:''})}).then(function(r){if(r.ok){f.hidden=true;f.parentElement.querySelector('.alerts-done').hidden=false;if(window.__ghTrack)__ghTrack('alert_signup',{destination:'${slug}'});fetch('/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event:'alert_signup',destination:'${slug}'})});}});});})();</script>`;
+}
+
+// Strip of situation-guide chips ("With toddlers", "Rainy day", ...).
+function guidesStrip(slug, name) {
+  if (!GUIDES[slug]) return "";
+  return `<section class="wrap section"><div class="section-head"><div><span class="kicker">Real-life plans</span><h2>${esc(name)}, whatever your trip looks like</h2></div></div>
+  <div class="guide-chips">${SITUATIONS.map(
+    (s) => `<a class="guide-chip" href="/guides/${slug}/${s.slug}/"><span>${s.icon}</span> ${esc(s.label)}</a>`
+  ).join("")}</div></section>`;
+}
+
+function plannerPage() {
+  const plannerCfg = {
+    destinations: Object.fromEntries(
+      Object.entries(DESTS).map(([slug, d]) => [slug, { name: d.name, areas: (d.areas || []).map((a) => ({ key: a.key, name: a.name })) }])
+    ),
+    presets: Object.fromEntries(SITUATIONS.map((s) => [s.slug, s.preset])),
+  };
+  const destOpts = Object.entries(DESTS)
+    .map(([slug, d]) => `<option value="${slug}">${esc(d.name)}${d.type === "hawaii-island" ? " (Hawaii)" : ""}</option>`)
+    .join("");
+  const chip = (v, label, active) => `<button type="button" class="pf-chip${active ? " active" : ""}" data-v="${v}">${label}</button>`;
+  const body = `
+<section class="hero hero--sm">
+  <div class="wrap">
+    <nav class="crumbs crumbs--light"><a href="/">Home</a> / <span>Plan my trip</span></nav>
+    <span class="hero-badge">🪄 Free AI trip planner</span>
+    <h1>Your day-by-day plan, built like a local would</h1>
+    <p class="hero-sub">Tell us your dates and style. We'll build a realistic itinerary from hand-picked, bookable tours — grouped by area so you're not criss-crossing the island, with rainy-day backups and the sell-out reservations flagged.</p>
+  </div>
+</section>
+<section class="wrap section">
+  <form id="planner-form" class="planner-form">
+    <div class="pf-grid">
+      <label class="pf-field"><span>Destination</span>
+        <select id="pf-dest" required>${destOpts}</select></label>
+      <label class="pf-field"><span>Arrive</span><input type="date" id="pf-start" required></label>
+      <label class="pf-field"><span>Leave</span><input type="date" id="pf-end" required></label>
+      <label class="pf-field"><span>Where you're staying</span><select id="pf-area"></select></label>
+      <label class="pf-field pf-field--sm"><span>Adults</span><input type="number" id="pf-adults" min="1" max="12" value="2"></label>
+      <div class="pf-field pf-field--kids"><span>Kids (ages)</span>
+        <div id="pf-kids" class="pf-kids"><button type="button" id="pf-add-kid" class="pf-chip">+ add child</button></div>
+      </div>
+    </div>
+    <div class="pf-row"><span class="pf-label">Budget</span>
+      <div class="pf-chips" id="pf-budget">${chip("budget", "$ Budget")}${chip("mid", "$$ Mid-range", true)}${chip("luxury", "$$$ Treat us")}</div></div>
+    <div class="pf-row"><span class="pf-label">Into</span>
+      <div class="pf-chips" id="pf-interests" data-multi="1">${chip("beach", "🏖️ Beach")}${chip("adventure", "🧗 Adventure")}${chip("food", "🍜 Food")}${chip("culture", "🗿 Culture")}${chip("relaxing", "🧘 Relaxing")}</div></div>
+    <div class="pf-row"><span class="pf-label">Pace</span>
+      <div class="pf-chips" id="pf-pace">${chip("relaxed", "🐢 Relaxed")}${chip("balanced", "⚖️ Balanced", true)}${chip("packed", "⚡ Packed")}</div></div>
+    <div class="pf-row"><input id="pf-notes" class="pf-notes" maxlength="400" placeholder="Anything else? “celebrating an anniversary”, “no boats”, “already did Pearl Harbor”…"></div>
+    <button class="btn btn--book pf-go" id="pf-go" type="submit">✨ Plan my trip</button>
+    <p class="muted pf-note">Takes ~1 minute. Every bookable item comes from our vetted partner catalog — we never invent tours or prices, and partners handle all bookings &amp; payment.</p>
+  </form>
+  <div id="planner-status" class="planner-status" role="status"></div>
+  <div id="planner-result" class="planner-result"></div>
+  <div id="planner-saved" class="pl-card" hidden><h3>💾 My saved plans</h3><div id="planner-saved-list"></div></div>
+</section>
+<div id="pl-modal" class="pl-modal" hidden><div class="pl-modal-card">
+  <button id="pl-modal-close" class="pl-modal-x" aria-label="Close">×</button>
+  <div id="pl-modal-body"><h3>✉️ Email me this plan</h3>
+  <input type="email" id="pl-modal-email" placeholder="you@email.com" aria-label="Email">
+  <label class="pl-optin"><input type="checkbox" id="pl-modal-optin" checked> Also send me occasional tips &amp; deals for my trip</label>
+  <button class="btn btn--book" id="pl-modal-send">Send my plan</button>
+  <p class="muted" style="font-size:.78rem">We store your email and trip dates only — never shared, unsubscribe anytime.</p></div>
+</div></div>
+<script>window.GH_PLANNER=${JSON.stringify(plannerCfg)};</script>
+<script src="/assets/js/planner.js?v=${PLANNER_JS_VER}" defer></script>
+<script>fetch('/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event:'planner_start',destination:new URLSearchParams(location.search).get('dest')||'all'})}).catch(function(){});</script>`;
+  return layout({
+    title: `Free AI Trip Planner — Day-by-Day Itineraries | ${SITE.name}`,
+    description: "Build a free day-by-day itinerary from hand-picked tours and stays — grouped by area with realistic drive times, rainy-day backups and sell-out reservations flagged.",
+    canonical: SITE.domain + "/plan/",
+    body,
+  });
+}
+
+// Picks for a guide page: filter real inventory by the guide's categories/keywords.
+function guidePicks(destSlug, g) {
+  const dest = DESTS[destSlug];
+  const kw = (g.pickKeywords || []).map((k) => k.toLowerCase());
+  if (dest.type === "hawaii-island") {
+    const island = dest.sources.tours.island;
+    const cats = new Set(g.pickCategories || []);
+    let picks = CATALOG.filter(
+      (t) => t.island === island && (cats.has(t.category) || kw.some((k) => t.name.toLowerCase().includes(k)))
+    );
+    if (picks.length < 4) picks = picks.concat(CATALOG.filter((t) => t.island === island && !picks.includes(t)));
+    return gridFor(picks.slice(0, 8));
+  }
+  const bd = BEYOND.find((d) => d.slug === dest.sources.tours.slug);
+  if (!bd) return "";
+  let picks = (bd.tours || []).filter((t) => kw.some((k) => t.name.toLowerCase().includes(k)));
+  if (picks.length < 3) picks = picks.concat(bd.tours.filter((t) => !picks.includes(t)));
+  return extGrid(picks.slice(0, 6));
+}
+
+function guidePage(destSlug, type, g) {
+  const dest = DESTS[destSlug];
+  const others = SITUATIONS.filter((s) => s.slug !== type.slug && GUIDES[destSlug]?.[s.slug]);
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: (g.faq || []).map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+  const planHref = `/plan/?dest=${destSlug}&type=${type.slug}`;
+  const body = `
+<section class="hero hero--sm">
+  <div class="wrap">
+    <nav class="crumbs crumbs--light"><a href="/">Home</a> / <a href="/guides/${destSlug}/">${esc(dest.name)} guides</a> / <span>${esc(type.label)}</span></nav>
+    <span class="hero-badge">${type.icon} ${esc(dest.name)} · ${esc(type.label)}</span>
+    <h1>${esc(g.title)}</h1>
+  </div>
+</section>
+<section class="wrap section"><div class="prose guide-prose">
+  ${(g.intro || []).map((p) => `<p class="lead">${esc(p)}</p>`).join("")}
+  <div class="guide-plan-cta"><a class="todo-cta todo-cta--plan" href="${planHref}"><span class="todo-ic">🪄</span><span class="todo-txt"><b>Build my ${esc(type.label.toLowerCase())} ${esc(dest.name)} plan</b><small>The planner opens pre-set for this kind of trip</small></span><span class="todo-arrow">→</span></a></div>
+  ${(g.sections || []).map((s) => `<h2>${esc(s.heading)}</h2><p>${esc(s.body)}</p>`).join("")}
+  ${(g.tips || []).length ? `<h2>Quick tips</h2><ul class="ticks">${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+</div></section>
+<section class="wrap section">
+  <div class="section-head"><div><span class="kicker">Bookable now</span><h2>Our picks for this trip</h2></div></div>
+  ${guidePicks(destSlug, g)}
+</section>
+${(g.faq || []).length ? `<section class="wrap section"><div class="section-head"><div><h2>FAQ</h2></div></div><div class="faq">${g.faq.map((f) => `<details class="faq-item"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</div></section>` : ""}
+${alertsBox(destSlug, dest.name)}
+${others.length ? `<section class="wrap section"><div class="section-head"><div><span class="kicker">More ${esc(dest.name)}</span><h2>Other trip shapes</h2></div></div><div class="guide-chips">${others.map((s) => `<a class="guide-chip" href="/guides/${destSlug}/${s.slug}/"><span>${s.icon}</span> ${esc(s.label)}</a>`).join("")}</div></section>` : ""}
+<script>fetch('/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({event:'guide_view',destination:'${destSlug}'})}).catch(function(){});</script>`;
+  return layout({
+    title: `${g.title} | ${SITE.name}`,
+    description: g.metaDescription || g.title,
+    canonical: `${SITE.domain}/guides/${destSlug}/${type.slug}/`,
+    extraHead: (g.faq || []).length ? `<script type="application/ld+json">${JSON.stringify(faqLd)}</script>` : "",
+    body,
+  });
+}
+
+function guidesHubPage(destSlug) {
+  const dest = DESTS[destSlug];
+  const entries = SITUATIONS.filter((s) => GUIDES[destSlug]?.[s.slug]);
+  const body = `
+<section class="hero hero--sm"><div class="wrap">
+  <nav class="crumbs crumbs--light"><a href="/">Home</a> / <span>${esc(dest.name)} guides</span></nav>
+  <h1>${esc(dest.name)} trip guides</h1>
+  <p class="hero-sub">Honest, local-minded guides for how you're actually traveling — each one links straight into the trip planner.</p>
+</div></section>
+<section class="wrap section"><div class="guide-hub-grid">${entries
+    .map((s) => {
+      const g = GUIDES[destSlug][s.slug];
+      return `<a class="guide-hub-card" href="/guides/${destSlug}/${s.slug}/"><span class="guide-hub-ic">${s.icon}</span><b>${esc(g.title)}</b><small>${esc((g.metaDescription || "").slice(0, 110))}…</small></a>`;
+    })
+    .join("")}</div></section>
+${plannerCTA(destSlug, dest.name)}`;
+  return layout({
+    title: `${dest.name} Trip Guides — Toddlers, Rainy Days, Budgets & More | ${SITE.name}`,
+    description: `Practical ${dest.name} guides for real trips: with toddlers, rainy days, cruise port days, first-timers, budget trips and honeymoons.`,
+    canonical: `${SITE.domain}/guides/${destSlug}/`,
+    body,
+  });
+}
+
+// Area comparison for world destinations (islands use island-areas.json).
+function worldAreaGuide(slug) {
+  const dest = DESTS[slug];
+  if (!dest || dest.type === "hawaii-island") return "";
+  const areas = (dest.areas || []).filter((a) => a.bestFor);
+  if (!areas.length) return "";
+  return `<section class="wrap section">
+  <div class="section-head"><div><span class="kicker">Where to stay</span><h2>Best areas in ${esc(dest.name)} — and who they suit</h2></div></div>
+  <div class="area-grid">${areas
+    .map(
+      (a) => `<div class="area-card"><h3>${esc(a.name)}</h3><p class="area-best">👍 ${esc(a.bestFor)}</p><p class="area-blurb">${esc(a.blurb)}</p>
+      <div class="area-links"><a href="/stays/${slug}/">See stays →</a> <a href="/plan/?dest=${slug}&area=${encodeURIComponent(a.name)}">Plan around here →</a></div></div>`
+    )
+    .join("")}</div></section>`;
+}
+
+function dashboardPage() {
+  const body = `
+<section class="hero hero--sm"><div class="wrap"><h1>📊 GoHonu dashboard</h1><p class="hero-sub">Private — planner, email and booking-click numbers by week.</p></div></section>
+<section class="wrap section">
+  <div id="dash-auth" class="pl-card"><h3>Enter dashboard key</h3><form id="dash-form"><input id="dash-key" type="password" placeholder="DASH_TOKEN"> <button class="btn btn--book">View</button></form></div>
+  <div id="dash-out"></div>
+</section>
+<script>
+(function(){
+  var KEY='gh_dash_key';
+  var form=document.getElementById('dash-form');
+  function load(k){
+    fetch('/api/dash?key='+encodeURIComponent(k)).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+      localStorage.setItem(KEY,k);
+      document.getElementById('dash-auth').hidden=true;
+      render(d);
+    }).catch(function(){document.getElementById('dash-out').innerHTML='<p class="notice">Wrong key (or DASH_TOKEN not set in Netlify env).</p>';});
+  }
+  var EVENTS=[['planner_start','Planner starts'],['plan_complete','Plans built'],['email_captured','Emails captured'],['alert_signup','Alert signups'],['plan_share','Shares'],['share_visit','Share visits'],['share_plan_yours','“Plan yours” clicks'],['plan_book_click','Book clicks (plans)'],['guide_view','Guide views']];
+  function render(d){
+    var weeks=Object.keys(d.metrics).sort().reverse();
+    var html='<div class="pl-card"><h3>Totals</h3><p>Subscribers: <b>'+d.subscriberCount+'</b> · Alert signups: <b>'+d.alertCount+'</b></p></div>';
+    html+='<div class="pl-card" style="overflow-x:auto"><h3>By week</h3><table class="dash-t"><tr><th>Week</th>'+EVENTS.map(function(e){return '<th>'+e[1]+'</th>';}).join('')+'<th>AI cost</th></tr>';
+    weeks.forEach(function(w){
+      var m=d.metrics[w]||{};
+      function sum(ev){var n=0;Object.keys(m).forEach(function(k){if(k.split('|')[1]===ev)n+=m[k];});return n;}
+      var cost=sum('plan_cost_millicents')/100000;
+      html+='<tr><td>'+w+'</td>'+EVENTS.map(function(e){return '<td>'+sum(e[0])+'</td>';}).join('')+'<td>$'+cost.toFixed(2)+'</td></tr>';
+    });
+    html+='</table></div>';
+    var latest=d.metrics[weeks[0]]||{};var byDest={};
+    Object.keys(latest).forEach(function(k){var p=k.split('|');if(p[1]==='plan_cost_millicents')return;byDest[p[0]]=byDest[p[0]]||{};byDest[p[0]][p[1]]=latest[k];});
+    html+='<div class="pl-card" style="overflow-x:auto"><h3>This week by destination</h3><table class="dash-t"><tr><th>Destination</th>'+EVENTS.map(function(e){return '<th>'+e[1]+'</th>';}).join('')+'</tr>';
+    Object.keys(byDest).sort().forEach(function(dd){html+='<tr><td>'+dd+'</td>'+EVENTS.map(function(e){return '<td>'+(byDest[dd][e[0]]||0)+'</td>';}).join('')+'</tr>';});
+    html+='</table><p class="muted" style="font-size:.8rem">First-party counters (directional). GA4 has the precise numbers.</p></div>';
+    document.getElementById('dash-out').innerHTML=html;
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();load(document.getElementById('dash-key').value);});
+  var saved=localStorage.getItem(KEY);if(saved)load(saved);
+})();
+</script>`;
+  return layout({
+    title: `Dashboard | ${SITE.name}`,
+    description: "Private dashboard.",
+    canonical: `${SITE.domain}/dashboard/`,
+    extraHead: `<meta name="robots" content="noindex,nofollow">`,
+    noPageview: true,
     body,
   });
 }
@@ -1589,6 +1901,21 @@ write("stays/index.html", staysLandingPage());
 PLACES.forEach((p) => write(`stays/${p.slug}/index.html`, placeStaysPage(p)));
 hotelAreas.forEach(({ key, name, list }) => write(`stays/${key}/index.html`, hotelGuidePage(key, name, list)));
 write("attractions/index.html", attractionsLandingPage());
+// Trip planner + situation guides + private dashboard
+write("plan/index.html", plannerPage());
+const guideUrls = [];
+for (const destSlug of Object.keys(DESTS)) {
+  if (!GUIDES[destSlug]) continue;
+  write(`guides/${destSlug}/index.html`, guidesHubPage(destSlug));
+  guideUrls.push(`${SITE.domain}/guides/${destSlug}/`);
+  for (const type of SITUATIONS) {
+    const g = GUIDES[destSlug][type.slug];
+    if (!g) continue;
+    write(`guides/${destSlug}/${type.slug}/index.html`, guidePage(destSlug, type, g));
+    guideUrls.push(`${SITE.domain}/guides/${destSlug}/${type.slug}/`);
+  }
+}
+write("dashboard/index.html", dashboardPage());
 write("packages/index.html", packagesPage());
 write("transfers/index.html", transfersPage());
 write("cars/index.html", carsPage());
@@ -1632,6 +1959,8 @@ const urls = [
   ...PLACES.map((p) => `${SITE.domain}/stays/${p.slug}/`),
   ...hotelAreas.map(({ key }) => `${SITE.domain}/stays/${key}/`),
   `${SITE.domain}/attractions/`,
+  `${SITE.domain}/plan/`,
+  ...guideUrls,
   `${SITE.domain}/packages/`,
   `${SITE.domain}/transfers/`,
   `${SITE.domain}/cars/`,
@@ -1643,7 +1972,7 @@ write(
     .map((u) => `  <url><loc>${u}</loc></url>`)
     .join("\n")}\n</urlset>\n`
 );
-write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE.domain}/sitemap.xml\n`);
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /dashboard/\nDisallow: /p/\nSitemap: ${SITE.domain}/sitemap.xml\n`);
 
 // ---------- PWA: installable app (manifest + service worker + offline page) ----------
 write(
