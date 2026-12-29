@@ -68,6 +68,7 @@ export async function sendEmail({ to, subject, html }) {
       },
       body: JSON.stringify({
         from: process.env.ALERT_FROM || "GoHonu <aloha@updates.gohonu.com>",
+        reply_to: process.env.ALERT_REPLY_TO || getSite().email,
         to: [to],
         subject,
         html,
